@@ -1,0 +1,28 @@
+{
+ "host": "bookinda.hu",
+ "docs": {
+  "url": "https://bookinda.hu/blog/ai-kapcsolat-mcp-claude-chatgpt",
+  "finalUrl": "https://bookinda.hu/blog/ai-kapcsolat-mcp-claude-chatgpt",
+  "httpStatus": 200,
+  "title": "MCP kapcsolat a Bookindában: beszélgess a vállalkozásod adataival | Bookinda",
+  "description": "Mit jelent az MCP egy foglalási rendszerben? A Bookinda éles Claude- és ChatGPT-kapcsolatán keresztül lekérdezhetsz adatokat és jogosultságtól függően műveleteket is indíthatsz, természetes nyelven.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": null,
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:17.169Z",
+ "lastProbeAt": "2026-12-24T23:54:17.169Z",
+ "firstOkAt": "2026-12-24T23:54:17.169Z",
+ "lastOkAt": "2026-12-24T23:54:17.169Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": null,
+ "tools": []
+}

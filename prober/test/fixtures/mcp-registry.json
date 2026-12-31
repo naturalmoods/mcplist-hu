@@ -1,0 +1,314 @@
+[
+ {
+  "servers": [
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "ac.compare/air-conditioners",
+     "description": "43 HVAC tools: quote check, 2027 rebates, match quiz, heat pumps, diesel heaters & live AC prices.",
+     "title": "compare.ac: HVAC Quote Check, 2027 Rebates, Central & Diesel Heaters, AC Prices",
+     "version": "1.14.0",
+     "websiteUrl": "https://compare.ac/ai-assistants",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://compare.ac/api/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-12-26T16:26:22.018494Z",
+      "publishedAt": "2026-12-26T16:26:22.018494Z",
+      "updatedAt": "2026-12-26T16:26:22.018494Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "ac.newscience/biotech-acquisitions-2026",
+     "description": "Who bought which drug company in 2026, for how much and how far its drug was (biotech M&A).",
+     "title": "Biotech acquisitions of 2026",
+     "repository": {
+      "url": "https://github.com/founden-bot/biotech-acquisitions-2026",
+      "source": "github"
+     },
+     "version": "1.0.0",
+     "websiteUrl": "https://newscience.ac/biotech-acquisitions-2026",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://newscience.ac/api/mcp/biotech-acquisitions"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-12-27T16:33:40.215703Z",
+      "publishedAt": "2026-12-27T16:33:40.215703Z",
+      "updatedAt": "2026-12-27T16:33:40.215703Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "ac.newscience/biotech-catalyst-calendar",
+     "description": "2027 biotech catalysts: JPM Healthcare talks, expected trial results and FDA decision dates.",
+     "title": "Biotech Catalyst Calendar 2027 & JPM Healthcare",
+     "repository": {
+      "url": "https://github.com/founden-bot/expected-trial-results-2027",
+      "source": "github"
+     },
+     "version": "1.0.1",
+     "websiteUrl": "https://newscience.ac/biotech-catalyst-calendar",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://newscience.ac/api/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-12-27T08:05:54.788232Z",
+      "publishedAt": "2026-12-27T08:05:54.788232Z",
+      "updatedAt": "2026-12-27T08:05:54.788232Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "name": "hu.uj/mcp",
+     "version": "1.0.0",
+     "title": "Új szolgáltatás",
+     "description": "Időpontfoglalás",
+     "websiteUrl": "https://www.uj.hu/mcp",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://uj.hu/api/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "updatedAt": "2026-12-26T10:00:00Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "name": "example.ismert/mcp",
+     "version": "1.0.0",
+     "title": "Ismert",
+     "websiteUrl": "https://ismert.hu/",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://mcp.ismert.hu/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "updatedAt": "2026-12-26T10:00:00Z",
+      "isLatest": true
+     }
+    }
+   }
+  ],
+  "metadata": {
+   "nextCursor": "lap2",
+   "count": 5
+  }
+ },
+ {
+  "servers": [
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "io.github.gad45/tacito-mcp",
+     "description": "Hungarian invoicing with NAV reporting: search invoices, prepare drafts, issue only if allowed.",
+     "title": "TACITo",
+     "version": "0.1.0",
+     "websiteUrl": "https://tacito.hu/mcp-szerver",
+     "packages": [
+      {
+       "registryType": "npm",
+       "identifier": "tacito-mcp",
+       "version": "0.1.0",
+       "transport": {
+        "type": "stdio"
+       },
+       "environmentVariables": [
+        {
+         "description": "Your TACITo API key (tacit_...), created under Beállítások → API kulcsok.",
+         "isRequired": true,
+         "format": "string",
+         "isSecret": true,
+         "name": "TACITO_API_KEY"
+        },
+        {
+         "description": "Which tools exist: read, draft (default; cannot issue) or full (can issue invoices).",
+         "format": "string",
+         "default": "draft",
+         "choices": [
+          "read",
+          "draft",
+          "full"
+         ],
+         "name": "TACITO_MCP_MODE"
+        }
+       ]
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-20T19:53:16.532109Z",
+      "publishedAt": "2026-11-20T19:53:16.532109Z",
+      "updatedAt": "2026-11-20T19:53:16.532109Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "name": "example.leiras/mcp",
+     "version": "1.0.0",
+     "description": "Search Hungarian recipes",
+     "websiteUrl": "https://leirasa-magyar.example/",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://leirasa-magyar.example/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "updatedAt": "2026-12-26T10:00:00Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "name": "example.notes/mcp",
+     "version": "1.0.0",
+     "description": "Notes about .hu domains",
+     "websiteUrl": "https://nem.example/?u=x.hu",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://nem.example/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "updatedAt": "2026-12-26T10:00:00Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "name": "hu.titkositatlan/mcp",
+     "version": "1.0.0",
+     "websiteUrl": "http://titkositatlan.hu/",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://titkositatlan.hu/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "updatedAt": "2026-12-26T10:00:00Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "name": "hu.hibas/mcp",
+     "version": "1.0.0",
+     "websiteUrl": "https://hibas.hu/",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://{tenant}.hibas.hu/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "updatedAt": "2026-12-26T10:00:00Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "name": "hu.kodtar/mcp",
+     "version": "1.0.0",
+     "websiteUrl": "https://github.com/valaki/mcp",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://kodtar.example/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "updatedAt": "2026-12-26T10:00:00Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "name": "hu.torolt/mcp",
+     "version": "1.0.0",
+     "websiteUrl": "https://torolt.hu/",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://torolt.hu/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "deleted",
+      "updatedAt": "2026-12-26T10:00:00Z",
+      "isLatest": true
+     }
+    }
+   }
+  ],
+  "metadata": {
+   "count": 7
+  }
+ }
+]

@@ -1,0 +1,344 @@
+{
+ "host": "clickncruise.hu",
+ "docs": {
+  "url": "https://clickncruise.hu/ai-assistants",
+  "finalUrl": "https://clickncruise.hu/ai-assistants",
+  "httpStatus": 200,
+  "title": "Hajóút-keresés a Claude-ban és a ChatGPT-ben | CLICKnCRUISE",
+  "description": "Kapcsold a CLICKnCRUISE-t a Claude-hoz, a ChatGPT-hez vagy más MI-asszisztenshez, keresd meg és áraztasd a hajóutakat a saját szavaiddal, majd foglald le az oldalunkon.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://clickncruise.com/api/v1.1/search/mcp",
+ "transport": "streamable-http",
+ "auth": "none",
+ "level": "protocol-verified",
+ "serverInfo": {
+  "name": "clickncruise-search",
+  "title": null,
+  "version": "1.0.0"
+ },
+ "protocolVersion": "2025-11-25",
+ "toolCount": 3,
+ "firstSeenAt": "2026-12-27T21:30:34.130Z",
+ "lastProbeAt": "2026-12-27T21:30:34.130Z",
+ "firstOkAt": "2026-12-27T21:30:34.130Z",
+ "lastOkAt": "2026-12-27T21:30:34.130Z",
+ "endpointOkAt": "2026-12-27T21:30:34.130Z",
+ "missStreak": 0,
+ "httpStatus": 200,
+ "lastError": null,
+ "tools": [
+  {
+   "name": "get_cruise",
+   "title": "Get a cruise",
+   "description": "One cruise from search_cruises, for one sailing and the same party as the search (prices and links depend on it): the day-by-day itinerary, photos of the ship and its ports, a route map, every departure on sale, and the cheapest cabins of each category with a link that opens the booking with that cabin chosen.\nA cabin's totalPrice is what the whole party pays; a \"guaranteed\" cabin gets its number from the line later. What the fare includes and the payment terms are on the linked pages.\nextras are the drink and Wi-Fi packages bookable on top of the fare: each price is for the whole cruise, per person or per cabin, from its cheapest among these cabins, and they are chosen on the booking page. Only some lines sell them through the site, so none listed means none bookable here, not none on board.",
+   "inputSchema": {
+    "type": "object",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+     "site": {
+      "description": "Which of our sites to answer from, by the user's language or country: hu for Hungarian speakers and travellers from Hungary, ro for Romanian speakers and travellers from Romania or Moldova, ae for travellers from the United Arab Emirates, com for everyone else. The links, the language and the cruise lines on sale follow it. Keep the same site from search_cruises to get_cruise.",
+      "type": "string",
+      "enum": [
+       "hu",
+       "ro",
+       "ae",
+       "com"
+      ]
+     },
+     "cruiseGroupId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "The cruiseGroupId of a search_cruises result."
+     },
+     "departureDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "The sailing to price, yyyy-MM-dd: the departure date search_cruises gave, or another of the cruise's dates."
+     },
+     "cabinCategory": {
+      "description": "Only cabins of this category.",
+      "type": "string",
+      "enum": [
+       "inside",
+       "oceanview",
+       "balcony",
+       "suite",
+       "solo_studio",
+       "msc_yacht_club"
+      ]
+     },
+     "adults": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "description": "Adults sharing the cabin."
+     },
+     "childAges": {
+      "default": [],
+      "description": "Age in years of each child sharing the cabin; 0 for a baby under one. Children change the price.",
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 17
+      }
+     }
+    },
+    "required": [
+     "cruiseGroupId",
+     "departureDate"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "title": "Get a cruise"
+   },
+   "firstSeenAt": "2026-12-27T21:30:34.130Z",
+   "lastSeenAt": "2026-12-27T21:30:34.130Z",
+   "removedAt": null
+  },
+  {
+   "name": "list_search_options",
+   "title": "List search options",
+   "description": "The regions, cruise lines and promotions on sale at the site, by the names search_cruises takes, each with how many departures it has on sale.",
+   "inputSchema": {
+    "type": "object",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+     "site": {
+      "description": "Which of our sites to answer from, by the user's language or country: hu for Hungarian speakers and travellers from Hungary, ro for Romanian speakers and travellers from Romania or Moldova, ae for travellers from the United Arab Emirates, com for everyone else. The links, the language and the cruise lines on sale follow it. Keep the same site from search_cruises to get_cruise.",
+      "type": "string",
+      "enum": [
+       "hu",
+       "ro",
+       "ae",
+       "com"
+      ]
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "title": "List search options"
+   },
+   "firstSeenAt": "2026-12-27T21:30:34.130Z",
+   "lastSeenAt": "2026-12-27T21:30:34.130Z",
+   "removedAt": null
+  },
+  {
+   "name": "search_cruises",
+   "title": "Search cruises",
+   "description": "Search the cruises on sale, priced in EUR per person for the travelling party.\nNames may be English, Hungarian or Romanian; one that matches nothing comes back as an error listing the names on sale that contain it. pricePerPerson includes serviceChargePerPerson, the line's mandatory service charge.\nEach result is one itinerary with its best departure under the sort; get_cruise gives its cabins and the booking links.",
+   "inputSchema": {
+    "type": "object",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+     "site": {
+      "description": "Which of our sites to answer from, by the user's language or country: hu for Hungarian speakers and travellers from Hungary, ro for Romanian speakers and travellers from Romania or Moldova, ae for travellers from the United Arab Emirates, com for everyone else. The links, the language and the cruise lines on sale follow it. Keep the same site from search_cruises to get_cruise.",
+      "type": "string",
+      "enum": [
+       "hu",
+       "ro",
+       "ae",
+       "com"
+      ]
+     },
+     "destinations": {
+      "description": "Regions, e.g. \"Mediterranean\" or \"Caribbean\", as list_search_options lists them; any one of them will do. Countries, islands and ports go in visiting.",
+      "minItems": 1,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100
+      }
+     },
+     "departurePorts": {
+      "description": "Where the cruise starts: a port, a city or a country.",
+      "minItems": 1,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100
+      }
+     },
+     "visiting": {
+      "description": "Places the cruise calls at, any one of them: ports, islands or countries.",
+      "minItems": 1,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100
+      }
+     },
+     "roundtripOnly": {
+      "description": "Only cruises that end where they start.",
+      "type": "boolean"
+     },
+     "cruiseLines": {
+      "description": "Cruise lines, e.g. \"MSC\" or \"Royal Caribbean\". MSC Yacht Club is a cabin category, not a line.",
+      "minItems": 1,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100
+      }
+     },
+     "ships": {
+      "description": "Ships, e.g. \"MSC World Europa\".",
+      "minItems": 1,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100
+      }
+     },
+     "promotions": {
+      "description": "The cruise lines' promotions by name, as list_search_options lists them.",
+      "minItems": 1,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100
+      }
+     },
+     "departureFrom": {
+      "description": "Earliest departure day, yyyy-MM-dd.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "departureTo": {
+      "description": "Latest departure day, yyyy-MM-dd.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "nights": {
+      "description": "Cruise lengths in nights, any of them. Unless given, 3-5, 6-8, 9-15, 15+.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "1-2",
+        "3-5",
+        "2-5",
+        "6-8",
+        "9-15",
+        "15+"
+       ]
+      }
+     },
+     "priceRanges": {
+      "description": "Price per person in EUR, any of these ranges.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "0-500",
+        "500-1000",
+        "1000-1500",
+        "1500-2000",
+        "2000+"
+       ]
+      }
+     },
+     "cabinCategories": {
+      "description": "Only these cabins count, and prices are for them. msc_yacht_club is MSC's ship within a ship.",
+      "minItems": 1,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "inside",
+        "oceanview",
+        "balcony",
+        "suite",
+        "solo_studio",
+        "msc_yacht_club"
+       ]
+      }
+     },
+     "lngShipsOnly": {
+      "description": "Only ships that run on liquefied natural gas.",
+      "type": "boolean"
+     },
+     "onlyPriceDrops": {
+      "description": "Only cruises whose price has recently dropped.",
+      "type": "boolean"
+     },
+     "adults": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "description": "Adults sharing the cabin."
+     },
+     "childAges": {
+      "default": [],
+      "description": "Age in years of each child sharing the cabin; 0 for a baby under one. Children change the price.",
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 17
+      }
+     },
+     "sort": {
+      "default": "recommended",
+      "description": "\"recommended\" is the site's own order: value for money, weighing price against the itinerary.",
+      "type": "string",
+      "enum": [
+       "recommended",
+       "cheapest",
+       "soonest"
+      ]
+     },
+     "limit": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "title": "Search cruises"
+   },
+   "firstSeenAt": "2026-12-27T21:30:34.130Z",
+   "lastSeenAt": "2026-12-27T21:30:34.130Z",
+   "removedAt": null
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../../site.json';
+import { listed } from '../lib/catalog';
+import { CONVERSATIONS } from '../data/conversations';
+const UA = `MCPListHU-Bot/0.1 (+${site.url}/meres)`;
+// Ugyanaz a feltétel, mint a főoldali beszélgetéseknél.
+const talks = CONVERSATIONS.filter((c) => listed().some((i) => i.entry.host === c.host)).length;
+---
+<Base title="Hogyan mérünk" description="Mit ellenőrzünk a magyar MCP szervereken, mit nem teszünk soha, és hogyan kérheted, hogy kihagyjunk.">
+  <div class="prose">
+    <h1>Hogyan mérünk</h1>
+    <p>Ha a szerverlogodban ezt látod, azok mi vagyunk:</p>
+    <pre><code>{UA}</code></pre>
+
+    <h2>Mit teszünk</h2>
+    <p>Hetente egyszer megnyitjuk a szolgáltató dokumentációs oldalát, és megnézzük, hogy leírja-e az MCP kapcsolatot. Ha ismerjük a szerver címét, köszönünk neki a protokoll szerint, és elkérjük az eszközlistáját.</p>
+
+    <h2 id="katalogus">Mi kerül a katalógusba</h2>
+    <ul>
+      <li>Magyar nyelvű vagy igazolhatóan a magyar piacnak szóló termék.</li>
+      <li>Csak hivatalos szerver, amelyet maga a szolgáltató ad ki és a saját oldalán dokumentál.</li>
+      <li>Ha egy szerver két egymás utáni mérésen eltűnt, vagy három hete nem tudjuk megerősíteni, levesszük.</li>
+    </ul>
+
+    <h2>Mit nem teszünk soha</h2>
+    <ul>
+      <li>A mérés során nem hívunk meg egyetlen eszközt sem.{talks > 0 && ` A főoldalon látható ${talks > 1 ? 'beszélgetéseket' : 'beszélgetést'} kézzel, egy asszisztensen át kértük le.`}</li>
+      <li>Nem lépünk be, és nem kérünk hozzáférést.</li>
+      <li>Nem telepítünk és nem futtatunk letölthető csomagot.</li>
+      <li>Nem gyűjtünk személyes adatot.</li>
+    </ul>
+
+    <h2 id="mcp">A katalógus MCP szervere</h2>
+    <p>Ez a katalógus is összeköthető az AI asszisztenseddel, regisztráció nélkül. A szerver címe:</p>
+    <pre><code>{`${site.url}/mcp`}</code></pre>
+    <p>Két eszköze van: a <code>search_mcp_servers</code> keres a szolgáltatások között, a <code>get_mcp_server</code> egy szolgáltatás adatait és mért eszközeit adja vissza. WebMCP-t ismerő böngészőben ugyanezt a két eszközt az oldal is felkínálja.</p>
+
+    <h2>robots.txt</h2>
+    <p>Ha a <code>robots.txt</code> tiltja az adott címet a <code>*</code> vagy az <code>MCPListHU-Bot</code> ügynökre, nem kérjük le. Ilyenkor a szolgáltató leírása alapján szerepel a katalógusban.</p>
+
+    <h2>Kapcsolat</h2>
+    <p>Hiányzik egy hivatalos szerver? <a href="/bekuldes/">Küldd be</a>. Kimaradnál, vagy hibát találtál? Írj a <a href={`mailto:${site.contact}`}>{site.contact}</a> címre.</p>
+  </div>
+</Base>

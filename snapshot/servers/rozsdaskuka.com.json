@@ -1,0 +1,103 @@
+{
+ "host": "rozsdaskuka.com",
+ "docs": {
+  "url": "https://rozsdaskuka.com",
+  "finalUrl": "https://rozsdaskuka.com/",
+  "httpStatus": 200,
+  "title": "Rozsdás Kuka – TikTok live archívum és közösség",
+  "description": "Magyar TikTok-alkotók élő adásai, visszanézhető felvételek, közös chat és játékok – a Rozsdás Kuka közösség.",
+  "lang": "hu",
+  "mentionsMcp": false
+ },
+ "endpointUrl": "https://rozsdaskuka.com/mcp",
+ "transport": "streamable-http",
+ "auth": "none",
+ "level": "protocol-verified",
+ "serverInfo": {
+  "name": "rozsdaskuka",
+  "title": null,
+  "version": "1.0"
+ },
+ "protocolVersion": "2025-11-25",
+ "toolCount": 4,
+ "firstSeenAt": "2026-12-24T23:54:20.789Z",
+ "lastProbeAt": "2026-12-24T23:54:20.789Z",
+ "firstOkAt": "2026-12-24T23:54:20.789Z",
+ "lastOkAt": "2026-12-24T23:54:20.789Z",
+ "endpointOkAt": "2026-12-24T23:54:20.789Z",
+ "missStreak": 0,
+ "httpStatus": 200,
+ "lastError": null,
+ "tools": [
+  {
+   "name": "creator_info",
+   "title": null,
+   "description": "Egy alkotó adatai (név, @fióknév, felvételszám, utolsó adás, most élő-e) név vagy @fióknév alapján.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:20.789Z",
+   "lastSeenAt": "2026-12-24T23:54:20.789Z",
+   "removedAt": null
+  },
+  {
+   "name": "live_now",
+   "title": null,
+   "description": "Kik élnek most a követett magyar TikTok-alkotók közül.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:20.789Z",
+   "lastSeenAt": "2026-12-24T23:54:20.789Z",
+   "removedAt": null
+  },
+  {
+   "name": "search_archive",
+   "title": null,
+   "description": "Archív (lezárt) élő adások keresése alkotó nevére / @fióknévre, opcionálisan dátumra (ÉÉÉÉ-HH-NN).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "integer",
+      "maximum": 50
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:20.789Z",
+   "lastSeenAt": "2026-12-24T23:54:20.789Z",
+   "removedAt": null
+  },
+  {
+   "name": "site_info",
+   "title": null,
+   "description": "Mi a Rozsdás Kuka, fő oldalak, hogyan lehet nézni.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:20.789Z",
+   "lastSeenAt": "2026-12-24T23:54:20.789Z",
+   "removedAt": null
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import { huDate, listed } from '../lib/catalog';
+import site from '../../site.json';
+
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
+const fullTitle = title === 'mcplist.hu' ? 'mcplist.hu: magyar MCP szerverek' : `${title} · mcplist.hu`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const measuredAt = listed().map((s) => s.measured.lastProbeAt).sort().at(-1) ?? null;
+---
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="mcplist.hu" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="mcplist.hu – Magyar MCP szerverek" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {/* Első érkezéskor úszik be a tartalom; oldalon belül az áttűnés fut helyette. */}
+    <script is:inline>if (!document.referrer.startsWith(`${location.origin}/`)) document.documentElement.classList.add('arrive');</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#tartalom" class="skip">Ugrás a tartalomra</a>
+    <header class="frame top">
+      <a href="/" class="brand" aria-label="mcplist.hu kezdőlap">mcplist<span>.hu</span></a>
+      <nav aria-label="Fő navigáció">
+        <a href="/meres/" aria-current={Astro.url.pathname.startsWith('/meres') ? 'page' : undefined}>Hogyan mérünk</a>
+        <a href="/bekuldes/" aria-current={Astro.url.pathname.startsWith('/bekuldes') ? 'page' : undefined}>Beküldés</a>
+      </nav>
+    </header>
+    <main id="tartalom" class="frame"><slot /></main>
+    <footer class="frame foot">
+      <p class="foot-mcp">Ez a katalógus is összeköthető az AI asszisztenseddel: MCP szerverén át magyar szolgáltatásokat kereshetsz, regisztráció nélkül. A címe: <code>{site.url}/mcp</code> <a href="/meres/#mcp">Részletek</a></p>
+      <div>
+        <p>Üzemeltető: <a href="https://creart.hu">Cre-Art Stúdió Bt.</a></p>
+        {measuredAt && <p>Utolsó mérés: <time datetime={measuredAt}>{huDate(measuredAt)}</time></p>}
+      </div>
+    </footer>
+    <script>
+      // Ugyanezek az eszközök az /mcp végponton is elérhetők.
+      import { TOOLS } from '../lib/tools';
+      import { registerTools } from '../lib/webmcp';
+      registerTools(TOOLS);
+
+      // A fejléc lefelé görgetve eltűnik, felfelé indulva visszajön. JavaScript nélkül mindig látszik.
+      const root = document.documentElement;
+      const header = document.querySelector<HTMLElement>('.top')!;
+      new ResizeObserver(() => root.style.setProperty('--top', `${header.offsetHeight}px`)).observe(header);
+      let last = scrollY;
+      addEventListener('scroll', () => {
+        // A telefon rugózása a lap két végén nem irányváltás.
+        const y = Math.min(Math.max(scrollY, 0), root.scrollHeight - innerHeight);
+        if (Math.abs(y - last) < 4 && y > 0) return;
+        root.classList.toggle('away', y > last && y > header.offsetHeight && !header.querySelector(':focus-visible'));
+        last = y;
+      }, { passive: true });
+      header.addEventListener('focusin', () => root.classList.remove('away'));
+    </script>
+  </body>
+</html>

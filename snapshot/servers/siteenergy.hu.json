@@ -1,0 +1,28 @@
+{
+ "host": "siteenergy.hu",
+ "docs": {
+  "url": "https://siteenergy.hu/hu/ai-integracio.html",
+  "finalUrl": "https://siteenergy.hu/hu/ai-integracio.html",
+  "httpStatus": 200,
+  "title": "AI-integráció — SiteEnergy",
+  "description": "Kösd össze a saját Claude, Perplexity vagy ChatGPT előfizetésed a SiteEnergy-vel: párbeszédes energetikai adatelemzés és riport-tervezet, biztonságosan, a saját adataidon. A Complex csomag része.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://mcp.siteenergy.hu/mcp",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:24.261Z",
+ "lastProbeAt": "2026-12-24T23:54:24.261Z",
+ "firstOkAt": "2026-12-24T23:54:24.261Z",
+ "lastOkAt": "2026-12-24T23:54:24.261Z",
+ "endpointOkAt": "2026-12-24T23:54:24.261Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

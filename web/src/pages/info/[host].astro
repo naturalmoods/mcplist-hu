@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import { accountNeed, huDate, levelInfo, listed, nameTransition, shownExample, type Listed } from '../../lib/catalog';
+import { breadcrumbLd } from '../../lib/jsonld';
+
+export function getStaticPaths() {
+  return listed().map((item) => ({ params: { host: item.entry.host }, props: item }));
+}
+const { entry, measured: m, level, webmcpUrl } = Astro.props as Listed;
+const info = levelInfo({ entry, level });
+const live = m.tools.filter((t) => !t.removedAt);
+const removed = m.tools.filter((t) => t.removedAt);
+// Kipróbálni csak azt lehet, aminek a szerverét fiók nélkül megmértük, és a példakérdése is él.
+const example = level === 'protocol-verified' && accountNeed({ entry, level }) === 'none' && entry.endpointUrl ? shownExample(entry, m) : null;
+const AUTH = { none: 'az eszközlistához nem kell', oauth: 'OAuth bejelentkezés', 'api-key': 'API kulcs', unknown: 'nem tudtuk megállapítani' };
+const TRANSPORT: Record<string, string> = { 'streamable-http': 'Streamable HTTP', sse: 'HTTP + SSE', stdio: 'helyben futó program' };
+---
+<Base title={`${entry.displayName} MCP szerver`} description={entry.description}>
+  <script slot="head" type="application/ld+json" is:inline set:html={breadcrumbLd(new URL('/', Astro.site).href, entry.displayName, new URL(Astro.url.pathname, Astro.site).href)} />
+  {/* Az áttűnés várja meg a címet, különben a név néha nem úszik át, csak elhalványul. */}
+  <link slot="head" rel="expect" href="#nev" blocking="render" />
+  <article class="sheet">
+    <a class="back" href="/">← Katalógus</a>
+    <h1 id="nev" style={nameTransition(entry.host)}>{entry.displayName}</h1>
+    <p class="host">{entry.host} · {entry.category}</p>
+    <p class="lede">{entry.description}</p>
+    {entry.entityType === 'gateway' && <p class="note">Ez egy átjáró: más szolgáltatásokhoz ad kapcsolatot, és nem azok hivatalos kiadása.</p>}
+    {entry.ownProduct && <p class="note">Ez a katalógus készítőjének saját terméke.</p>}
+    {/* A külső cím a szolgáltatóé: https, a validáció ellenőrzi (lib/catalog.ts). */}
+    <a class="go" href={entry.docsUrl} target="_blank" rel="noopener noreferrer">Hivatalos csatlakozási útmutató ↗</a>
+
+    {example && (
+      <section class="try">
+        <h2>Próbáld ki most</h2>
+        <p>A szerver címét az AI asszisztensed beállításaiban, az összekapcsolható szolgáltatásoknál adhatod meg.</p>
+        {/* A gombok JavaScript nélkül rejtve maradnak; a szöveg kijelölhető. */}
+        <ol>
+          {[['Add meg a szerver címét', entry.endpointUrl, 'Cím másolása'], ['Tedd fel a kérdést', example.question, 'Kérdés másolása']].map(([title, text, label]) => (
+            <li>
+              <h3>{title}</h3>
+              <p class="value">{text}</p>
+              <button type="button" hidden>{label}</button>
+              <span role="status"></span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <section class="status">
+      <h2 class="level" data-level={level}>{info.label}</h2>
+      <p>{info.text}</p>
+      <dl>
+        <dt>Először észleltük</dt><dd>{huDate(m.firstOkAt)}</dd>
+        <dt>Utolsó sikeres mérés</dt><dd>{huDate(m.lastOkAt)}</dd>
+      </dl>
+    </section>
+    {entry.officialBasis && <p class="note">Miért hivatalos: {entry.officialBasis}</p>}
+    <p class="note">A mérés az eszközöket csak észlelte, egyiket sem hívta meg.</p>
+    {webmcpUrl && <p class="note" data-cross>A weboldaluk WebMCP eszközöket is kínál: <a href={webmcpUrl}>adatlap a webmcp.hu-n</a>.</p>}
+
+    <details>
+      <summary>Technikai részletek</summary>
+      <dl>
+        <dt>Szerver címe</dt><dd>{entry.endpointUrl ? <code>{entry.endpointUrl}</code> : 'lásd a hivatalos útmutatót'}</dd>
+        <dt>Szállítás</dt><dd>{m.transport ? TRANSPORT[m.transport] ?? m.transport : 'nem mértük'}</dd>
+        <dt>Hitelesítés</dt><dd>{AUTH[m.auth]}</dd>
+        {m.protocolVersion && <><dt>Protokollverzió</dt><dd>{m.protocolVersion}</dd></>}
+        {m.serverInfo?.name && <><dt>Szerver neve</dt><dd>{m.serverInfo.name} {m.serverInfo.version}</dd></>}
+      </dl>
+      {live.length > 0 && (
+        <>
+          <h3>Eszközök ({live.length})</h3>
+          <p class="note">A nevek és a leírások a szolgáltatótól származnak, változtatás nélkül.</p>
+          <ul class="tools">
+            {live.map((t) => <li><code>{t.name}</code>{t.description && <p>{t.description}</p>}</li>)}
+          </ul>
+        </>
+      )}
+      {removed.length > 0 && (
+        <>
+          <h3>Megszűnt eszközök</h3>
+          <ul class="tools">{removed.map((t) => <li><code>{t.name}</code><p>Eltűnt: {huDate(t.removedAt)}</p></li>)}</ul>
+        </>
+      )}
+    </details>
+  </article>
+  <script>
+    for (const button of document.querySelectorAll<HTMLButtonElement>('.try button')) {
+      const status = button.nextElementSibling!;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        // Ürítés előbb, hogy az ismételt üzenetet is felolvassa a képernyőolvasó.
+        status.textContent = '';
+        try {
+          // Nem biztonságos környezetben nincs navigator.clipboard: az is ide esik.
+          await navigator.clipboard.writeText(button.previousElementSibling!.textContent!);
+          status.textContent = 'Kimásolva.';
+        } catch {
+          status.textContent = 'Nem sikerült a másolás. Jelöld ki a szöveget, és másold kézzel.';
+        }
+      });
+    }
+  </script>
+</Base>

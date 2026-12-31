@@ -1,0 +1,28 @@
+{
+ "host": "figyelo.mirepalyazzak.hu",
+ "docs": {
+  "url": "https://figyelo.mirepalyazzak.hu/ai-asszisztens",
+  "finalUrl": "https://figyelo.mirepalyazzak.hu/ai-asszisztens",
+  "httpStatus": 200,
+  "title": "Közbeszerzések az AI-asszisztensedben (ChatGPT, Claude, MCP) | Figyelő",
+  "description": "Kapcsold össze a Figyelőt a ChatGPT-vel, a Claude-dal vagy más MCP-t támogató asszisztenssel, és kérdezz a magyar és uniós közbeszerzésekről a saját szavaiddal. Keresés, összefoglalás, határidők — egy kattintással, kulcs másolása nélkül.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://figyelo.mirepalyazzak.hu/mcp",
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:17.731Z",
+ "lastProbeAt": "2026-12-24T23:54:17.731Z",
+ "firstOkAt": "2026-12-24T23:54:17.731Z",
+ "lastOkAt": "2026-12-24T23:54:17.731Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": "endpoint:robots-disallow:*",
+ "tools": []
+}

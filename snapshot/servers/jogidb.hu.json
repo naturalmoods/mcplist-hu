@@ -1,0 +1,28 @@
+{
+ "host": "jogidb.hu",
+ "docs": {
+  "url": "https://jogidb.hu/",
+  "finalUrl": "https://jogidb.hu/",
+  "httpStatus": 200,
+  "title": "JogiDB – Magyar jogi tudásbázis az AI számára",
+  "description": "A JogiDB a hatályos magyar jogszabályokat, bírósági határozatokat és hatósági döntéseket teszi közvetlenül elérhetővé AI-asszisztensek (ChatGPT, Claude, Gemini, Copilot) számára.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://mcp.jogidb.hu",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-29T02:07:58.609Z",
+ "lastProbeAt": "2026-12-29T02:07:58.609Z",
+ "firstOkAt": "2026-12-29T02:07:58.609Z",
+ "lastOkAt": "2026-12-29T02:07:58.609Z",
+ "endpointOkAt": "2026-12-29T02:07:58.609Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

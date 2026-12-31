@@ -1,0 +1,28 @@
+{
+ "host": "optimonk.com",
+ "docs": {
+  "url": "https://support.optimonk.com/hu/articles/api-keys-and-the-mcp-endpoint",
+  "finalUrl": "https://support.optimonk.com/hu/articles/api-keys-and-the-mcp-endpoint",
+  "httpStatus": 200,
+  "title": "API-kulcsok és az MCP-végpont az OptiMonkban · OptiMonk Help Center",
+  "description": "Milyen protokollt használ az OptiMonk MCP-végpontja, mire képesek az eszközei, és hol vannak a korlátai. Kulcs létrehozása: lásd az MCP-hitelesítés cikket.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://agentic.optimonk.com/mcp",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:23.446Z",
+ "lastProbeAt": "2026-12-24T23:54:23.446Z",
+ "firstOkAt": "2026-12-24T23:54:23.446Z",
+ "lastOkAt": "2026-12-24T23:54:23.446Z",
+ "endpointOkAt": "2026-12-24T23:54:23.446Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

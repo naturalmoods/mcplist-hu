@@ -1,0 +1,28 @@
+{
+ "host": "licitgarazs.hu",
+ "docs": {
+  "url": "https://licitgarazs.hu/api",
+  "finalUrl": null,
+  "httpStatus": null,
+  "title": null,
+  "description": null,
+  "lang": null,
+  "mentionsMcp": false
+ },
+ "endpointUrl": "https://licitgarazs.hu/mcp",
+ "transport": null,
+ "auth": "unknown",
+ "level": null,
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:33.852Z",
+ "lastProbeAt": "2026-12-24T23:54:33.852Z",
+ "firstOkAt": null,
+ "lastOkAt": null,
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": "docs:robots-timeout endpoint:robots-timeout",
+ "tools": []
+}

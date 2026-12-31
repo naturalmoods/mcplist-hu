@@ -1,0 +1,28 @@
+{
+ "host": "eszerzodes.hu",
+ "docs": {
+  "url": "https://eszerzodes.hu/mcp-automatizacio",
+  "finalUrl": "https://eszerzodes.hu/mcp-automatizacio",
+  "httpStatus": 200,
+  "title": "AI Szerződés Automatizáció - Eszerződés MCP",
+  "description": "Delegáld a szerződéskezelést autonóm AI ügynököknek az Eszerződés MCP szerver segítségével.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://api.eszerzodes.hu/mcp/mcp",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:17.846Z",
+ "lastProbeAt": "2026-12-24T23:54:17.846Z",
+ "firstOkAt": "2026-12-24T23:54:17.846Z",
+ "lastOkAt": "2026-12-24T23:54:17.846Z",
+ "endpointOkAt": "2026-12-24T23:54:17.846Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

@@ -1,0 +1,254 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "host": "afterhours.hu",
+   "description": "Perifériák webáruháza: székek, egérpadok, fejhallgatók.",
+   "state": "published"
+  },
+  {
+   "host": "amnesia.hu",
+   "description": "Divatkollekció közvetlenül a tervezőtől.",
+   "state": "published"
+  },
+  {
+   "host": "anybody.hu",
+   "description": "Vitaminok, étrend kiegészítők, bőr- és hajápolási termékek.",
+   "state": "published"
+  },
+  {
+   "host": "benu.hu",
+   "description": "Gyógyszertári webshop online rendeléssel.",
+   "state": "published"
+  },
+  {
+   "host": "bio-barat.hu",
+   "description": "Biobolt: étrend kiegészítők, vitaminok, bio élelmiszerek, natúrkozmetikumok.",
+   "state": "published"
+  },
+  {
+   "host": "bolt.piarista.hu",
+   "description": "Piarista ajándékbolt webáruháza.",
+   "state": "published"
+  },
+  {
+   "host": "convoy.hu",
+   "description": "Kamionos és autós termékek webáruháza.",
+   "state": "published"
+  },
+  {
+   "host": "csokiposta.hu",
+   "description": "Csokoládék, szaloncukrok, bonbonok és más édességek webáruháza, gyors szállítással.",
+   "state": "published"
+  },
+  {
+   "host": "ddsteponline.hu",
+   "description": "Szupinált gyerekcipők webáruháza.",
+   "state": "published"
+  },
+  {
+   "host": "deluzzo.hu",
+   "description": "Bútoráruház irodai és otthoni bútorokkal, ergonomikus székekkel.",
+   "state": "published"
+  },
+  {
+   "host": "diafilm.hu",
+   "aliases": [
+    "www.diafilm.hu"
+   ],
+   "description": "Diafilmek gyártása és diavetítéshez kapcsolódó kiadványok.",
+   "state": "published"
+  },
+  {
+   "host": "divatrend.hu",
+   "description": "Olasz divat és alkalmi ruhák női ruha webshopja.",
+   "state": "published"
+  },
+  {
+   "host": "dodo.hu",
+   "description": "Design bútor, lámpa, dekoráció és otthoni kiegészítők webáruháza.",
+   "state": "published"
+  },
+  {
+   "host": "egyedinyaklanc.hu",
+   "description": "Egyedi nyakláncok webáruháza.",
+   "state": "published"
+  },
+  {
+   "host": "empyreum.hu",
+   "description": "Ideológiai és történelmi könyveket kiadó könyvesbolt.",
+   "state": "published"
+  },
+  {
+   "host": "fansbrands.hu",
+   "description": "Formula 1® ruházat, sapkák és kiegészítők webáruháza.",
+   "state": "published"
+  },
+  {
+   "host": "gardino.hu",
+   "description": "Kertészeti eszközök webshopja szobához, balkonhoz és kerthez.",
+   "state": "published"
+  },
+  {
+   "host": "gebotools.hu",
+   "description": "Szerszámok webáruháza.",
+   "state": "published"
+  },
+  {
+   "host": "gilvesy.hu",
+   "description": "Organikus borok a Szent György-hegyről.",
+   "state": "published"
+  },
+  {
+   "host": "gyorgyteabolt.hu",
+   "description": "Teabolt webáruháza.",
+   "state": "published"
+  },
+  {
+   "host": "istyle.hu",
+   "description": "Apple termékek webáruháza: iPhone, iPad, Apple Watch, Mac és kiegészítők.",
+   "state": "published"
+  },
+  {
+   "host": "kockaland.hu",
+   "description": "LEGO kiállítás és játszóház az Etele Plazában.",
+   "state": "published"
+  },
+  {
+   "host": "kombuchanna.hu",
+   "description": "Kézműves, élőkultúrás kombucha budapesti kistermelőtől, rendeléssel és kiszállítással.",
+   "state": "published"
+  },
+  {
+   "host": "kzf.hu",
+   "description": "A Magyar Közlöny kkv-kat, könyvelőket, munkáltatókat és döntéshozókat érintő változásai közérthető összefoglalókban.",
+   "state": "published"
+  },
+  {
+   "host": "laptopokolcson.hu",
+   "aliases": [
+    "www.laptopokolcson.hu"
+   ],
+   "description": "Használt és felújított üzleti laptopok garanciával.",
+   "state": "published"
+  },
+  {
+   "host": "mester.szerelvenybolt.hu",
+   "description": "Szerelvénybolt webáruháza.",
+   "state": "published"
+  },
+  {
+   "host": "mommies.hu",
+   "description": "Baba-mama webáruház.",
+   "state": "published"
+  },
+  {
+   "host": "neroli.hu",
+   "description": "Parfüméria webáruháza.",
+   "state": "published"
+  },
+  {
+   "host": "ohanacoffee.hu",
+   "description": "Kávézó, és kávéhoz kapcsolódó termékek webshopja.",
+   "state": "published"
+  },
+  {
+   "host": "onlineugynokseg.hu",
+   "description": "Online marketing ügynökség: hirdetéskezelés és SEO.",
+   "state": "published"
+  },
+  {
+   "host": "pcarena.hu",
+   "description": "Használt és felújított prémium számítógépek és laptopok.",
+   "state": "published"
+  },
+  {
+   "host": "peppi.hu",
+   "description": "Autóalkatrészek és autós kiegészítők webáruháza.",
+   "state": "published"
+  },
+  {
+   "host": "premiumxl.hu",
+   "description": "Bútorok, dekoráció és kiegészítők otthonra és kertbe.",
+   "state": "published"
+  },
+  {
+   "host": "printa.hu",
+   "description": "Fenntartható márka: enteriőr kiegészítők és ruházat.",
+   "state": "published"
+  },
+  {
+   "host": "shop.biotechusa.hu",
+   "aliases": [
+    "www.biotechusashop.hu"
+   ],
+   "description": "Táplálékkiegészítők a gyártótól: fehérjék, vitaminok, kreatin.",
+   "state": "published"
+  },
+  {
+   "host": "simbioplus.hu",
+   "description": "Anyatej oligoszacharidok és prebiotikus rostok a bélflóra egészségéért.",
+   "state": "published"
+  },
+  {
+   "host": "solveport.app",
+   "description": "Hibajegykezelő rendszer üzemeltetéssel: a beérkező e-mailekből jegy lesz, SLA-követéssel és tudásbázissal.",
+   "state": "published"
+  },
+  {
+   "host": "szerelvenybolt.hu",
+   "description": "Épületgépészeti webáruház: kazánok, hőszivattyúk, radiátorok, csaptelepek.",
+   "state": "published"
+  },
+  {
+   "host": "szputnyikshop.hu",
+   "description": "Vintage és kortárs divat.",
+   "state": "published"
+  },
+  {
+   "host": "thesilkyway.hu",
+   "description": "Hajápolási termékek: hidratálás, fejbőrproblémák, hajhullás elleni védelem.",
+   "state": "published"
+  },
+  {
+   "host": "timesaver.hu",
+   "description": "Marketingszolgáltatás: weboldal, keresőoptimalizálás, AI láthatóság és hirdetéskezelés.",
+   "state": "published"
+  },
+  {
+   "host": "vsherpa.hu",
+   "description": "Étrend kiegészítők: vitaminok, ásványi anyagok, gyógynövények.",
+   "state": "published"
+  },
+  {
+   "host": "www.chezdodo.hu",
+   "description": "Macaron manufaktúra.",
+   "state": "published"
+  },
+  {
+   "host": "www.konzolvilag.hu",
+   "description": "Konzolok, játékok és kiegészítők webáruháza konzolszervizzel: Xbox, PlayStation, Nintendo.",
+   "state": "published"
+  },
+  {
+   "host": "www.snackteen.hu",
+   "description": "Nasik és snackek webáruháza.",
+   "state": "published"
+  },
+  {
+   "host": "www.truetosole.hu",
+   "description": "Sneaker- és streetwear webáruház.",
+   "state": "published"
+  },
+  {
+   "host": "xiaomiofficial.hu",
+   "description": "Xiaomi termékek webáruháza; a mért üzletlista: Allee, Aréna, Westend.",
+   "state": "published"
+  },
+  {
+   "host": "zaszlo.hu",
+   "description": "Zászló- és molinókészítés, digitális textilnyomtatás.",
+   "state": "published"
+  }
+ ]
+}

@@ -1,0 +1,547 @@
+{
+ "host": "itsusfood.com",
+ "docs": {
+  "url": "https://itsusfood.com/ai-asszisztens/",
+  "finalUrl": "https://itsusfood.com/ai-asszisztens/",
+  "httpStatus": 200,
+  "title": "AI-asszisztens — it’s us®",
+  "description": "Kapcsold be az it’s us bővítményt a Claude-ban vagy a ChatGPT-ben: gluténmentes receptek, bevásárlólista és termékadatok egy beszélgetésben.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://itsusfood.com/mcp",
+ "transport": "streamable-http",
+ "auth": "none",
+ "level": "protocol-verified",
+ "serverInfo": {
+  "name": "itsus",
+  "title": "it’s us gluten-free recipes and products",
+  "version": "1.5.4"
+ },
+ "protocolVersion": "2025-11-25",
+ "toolCount": 10,
+ "firstSeenAt": "2026-12-28T20:12:52.141Z",
+ "lastProbeAt": "2026-12-28T20:12:52.141Z",
+ "firstOkAt": "2026-12-28T20:12:52.141Z",
+ "lastOkAt": "2026-12-28T20:12:52.141Z",
+ "endpointOkAt": "2026-12-28T20:12:52.141Z",
+ "missStreak": 0,
+ "httpStatus": 200,
+ "lastError": null,
+ "tools": [
+  {
+   "name": "fetch",
+   "title": "Fetch a recipe or product",
+   "description": "Returns the full text of one recipe (ingredients, steps, free-from status) or one product (ingredients, allergens, nutrition) by an id returned by search.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "An id from search, e.g. \"recipe:hu:almas-pite\" or \"product:en:miklos-universal-mix\"."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-28T20:12:52.141Z",
+   "lastSeenAt": "2026-12-28T20:12:52.141Z",
+   "removedAt": null
+  },
+  {
+   "name": "get_product",
+   "title": "it’s us product data sheet",
+   "description": "Looks up an it’s us product by name, item number or EAN barcode. One match returns the data sheet: ingredients, allergens, free-from claims, nutrition per 100 g, pack sizes, AOECS gluten-free licence number. Several matches return a list.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "query"
+    ],
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Product name, item number, EAN barcode or product id."
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "hu",
+       "en"
+      ],
+      "description": "Language of the content: hu (Hungarian, default) or en (English)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "description": "Maximum number of results (default 10)."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-28T20:12:52.141Z",
+   "lastSeenAt": "2026-12-28T20:12:52.141Z",
+   "removedAt": null
+  },
+  {
+   "name": "get_recipe",
+   "title": "Get a recipe",
+   "description": "Returns a full recipe: ingredients, steps, time, servings, free-from status. Optionally scales quantities to a number of servings or by a multiplier.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "slug"
+    ],
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "Recipe slug or id from search_recipes (e.g. \"recipe:hu:3-sajtos-csirkemell-gnocchival\")."
+     },
+     "servings": {
+      "type": "number",
+      "description": "Scale to this many servings (only for recipes that state their servings)."
+     },
+     "multiplier": {
+      "type": "number",
+      "description": "Scale all quantities by this factor (e.g. 2 = double)."
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "hu",
+       "en"
+      ],
+      "description": "Language of the content: hu (Hungarian, default) or en (English)."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-28T20:12:52.141Z",
+   "lastSeenAt": "2026-12-28T20:12:52.141Z",
+   "removedAt": null
+  },
+  {
+   "name": "product_for_dish",
+   "title": "Which flour mix for a dish",
+   "description": "For a dish (e.g. bread, pancakes, pizza), lists the it’s us products used in our published recipes for it, ranked by number of recipes, with example recipes.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "dish"
+    ],
+    "properties": {
+     "dish": {
+      "type": "string",
+      "description": "The dish, e.g. \"bread\", \"pancakes\", \"pizza\", \"kalács\"."
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "hu",
+       "en"
+      ],
+      "description": "Language of the content: hu (Hungarian, default) or en (English)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Maximum number of products (default 5)."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-28T20:12:52.141Z",
+   "lastSeenAt": "2026-12-28T20:12:52.141Z",
+   "removedAt": null
+  },
+  {
+   "name": "recipes_from_ingredients",
+   "title": "Recipes from ingredients at home",
+   "description": "Given ingredients the user already has, returns recipes that need the fewest extra ingredients, listing what is missing.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "ingredients"
+    ],
+    "properties": {
+     "ingredients": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+       "type": "string"
+      },
+      "description": "Ingredients at home, e.g. [\"eggs\", \"milk\", \"cocoa\"]."
+     },
+     "free_from": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "gluten",
+        "wheat",
+        "oats",
+        "egg",
+        "milk",
+        "soy",
+        "tree_nuts",
+        "peanuts",
+        "sesame",
+        "mustard",
+        "celery",
+        "lupin",
+        "fish",
+        "crustaceans",
+        "molluscs",
+        "sulphites"
+       ]
+      },
+      "description": "Allergens the recipe must be free from (EU allergen list)."
+     },
+     "max_missing": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Maximum number of missing ingredients (default 3)."
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "hu",
+       "en"
+      ],
+      "description": "Language of the content: hu (Hungarian, default) or en (English)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "description": "Maximum number of results (default 10)."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-28T20:12:52.141Z",
+   "lastSeenAt": "2026-12-28T20:12:52.141Z",
+   "removedAt": null
+  },
+  {
+   "name": "search",
+   "title": "Search recipes and products",
+   "description": "Searches the it’s us gluten-free recipes (Hungarian and English) and products by free text, and returns ids, titles and URLs. Use fetch with an id to get the full text. For filters (allergens, time, category) use search_recipes instead.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "query"
+    ],
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Free text, e.g. \"pancakes\", \"kakaós csiga\", \"miklos universal mix\"."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "description": "Maximum number of results (default 10)."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-28T20:12:52.141Z",
+   "lastSeenAt": "2026-12-28T20:12:52.141Z",
+   "removedAt": null
+  },
+  {
+   "name": "search_recipes",
+   "title": "Search gluten-free recipes",
+   "description": "Searches the gluten-free recipes published on itsusfood.com (Hungarian and English). Filters: free text, allergens to avoid, category, maximum total time, occasion, season, vegan/vegetarian, and an it’s us product used. Returns short recipe cards; use get_recipe for the full recipe.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Free text, e.g. \"pancakes\", \"christmas cookies\", \"chocolate\"."
+     },
+     "free_from": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "gluten",
+        "wheat",
+        "oats",
+        "egg",
+        "milk",
+        "soy",
+        "tree_nuts",
+        "peanuts",
+        "sesame",
+        "mustard",
+        "celery",
+        "lupin",
+        "fish",
+        "crustaceans",
+        "molluscs",
+        "sulphites"
+       ]
+      },
+      "description": "Allergens the recipe must be free from (EU allergen list)."
+     },
+     "category": {
+      "type": "string",
+      "description": "Category, e.g. bread, pasta, soup, main course, breakfast, cakes, cookies, savoury snacks."
+     },
+     "max_total_time_min": {
+      "type": "integer",
+      "minimum": 5,
+      "description": "Maximum total time in minutes (recipes without a stated time are skipped and counted)."
+     },
+     "occasion": {
+      "type": "string",
+      "description": "christmas, new years eve, easter, carnival, valentines day, birthday, mothers day, snack, picnic, halloween"
+     },
+     "season": {
+      "type": "string",
+      "enum": [
+       "spring",
+       "summer",
+       "autumn",
+       "winter"
+      ],
+      "description": "Season the recipe is tagged for."
+     },
+     "vegan": {
+      "type": "boolean",
+      "description": "Only vegan recipes (check vegan_if_you_choose in the results: some are vegan only with the plant-based alternative)."
+     },
+     "vegetarian": {
+      "type": "boolean",
+      "description": "Only vegetarian recipes."
+     },
+     "product": {
+      "type": "string",
+      "description": "An it’s us product name, family or item number the recipe should use."
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "hu",
+       "en"
+      ],
+      "description": "Language of the content: hu (Hungarian, default) or en (English)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "description": "Maximum number of results (default 10)."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-28T20:12:52.141Z",
+   "lastSeenAt": "2026-12-28T20:12:52.141Z",
+   "removedAt": null
+  },
+  {
+   "name": "search_tips",
+   "title": "Search baking tips from our community",
+   "description": "Searches practical tips from the it’s us community (rewritten and approved by us from the comments under our Facebook recipes): substitutions, techniques, troubleshooting (\"why did it fall apart?\"), equipment (oven, air fryer), storage and freezing, quantities and pan sizes. Filter by free text, a recipe, an it’s us product or the kind of tip. get_recipe and get_product also include the tips of that recipe or product.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Free text, e.g. \"egg substitute\", \"air fryer\", \"falls apart\", \"freeze\"."
+     },
+     "recipe": {
+      "type": "string",
+      "description": "Only tips for this recipe (slug or id from search_recipes)."
+     },
+     "product": {
+      "type": "string",
+      "description": "Only tips linked to this it’s us product (name, item number or EAN)."
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "substitution",
+       "technique",
+       "troubleshooting",
+       "equipment",
+       "storage",
+       "quantity_or_pan",
+       "other"
+      ],
+      "description": "Kind of tip."
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "hu",
+       "en"
+      ],
+      "description": "Language of the content: hu (Hungarian, default) or en (English)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "description": "Maximum number of tips (default 10)."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-28T20:12:52.141Z",
+   "lastSeenAt": "2026-12-28T20:12:52.141Z",
+   "removedAt": null
+  },
+  {
+   "name": "shopping_list",
+   "title": "Shopping list for recipes",
+   "description": "Builds one combined shopping list for up to 15 recipes (optionally scaled). it’s us products are rounded up to whole packs using the published pack sizes.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "recipes"
+    ],
+    "properties": {
+     "recipes": {
+      "type": "array",
+      "maxItems": 15,
+      "description": "Recipes to shop for, each with an optional scaling.",
+      "items": {
+       "type": "object",
+       "required": [
+        "slug"
+       ],
+       "properties": {
+        "slug": {
+         "type": "string",
+         "description": "Recipe slug or id from search_recipes."
+        },
+        "servings": {
+         "type": "number",
+         "description": "Scale to this many servings."
+        },
+        "multiplier": {
+         "type": "number",
+         "description": "Scale by this factor (e.g. 2 = double)."
+        }
+       }
+      }
+     },
+     "have_at_home": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+       "type": "string"
+      },
+      "description": "Ingredients to leave off the list."
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "hu",
+       "en"
+      ],
+      "description": "Language of the content: hu (Hungarian, default) or en (English)."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-28T20:12:52.141Z",
+   "lastSeenAt": "2026-12-28T20:12:52.141Z",
+   "removedAt": null
+  },
+  {
+   "name": "where_to_buy",
+   "title": "Where to buy",
+   "description": "Where to buy it’s us products in Hungary. Without arguments: retail partners and online shops. With \"product\": online shops that list that product (direct product links) and the grocery/drugstore chains (Spar, Tesco, Lidl, Auchan, Rossmann…) whose stores report it. With \"city\" (town or postcode): the individual stores there, with addresses. Store data comes from the Hungarian Competition Authority price monitor and is not stock information.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "product": {
+      "type": "string",
+      "description": "An it’s us product: name, item number or EAN barcode."
+     },
+     "city": {
+      "type": "string",
+      "description": "Hungarian town (e.g. \"Győr\") or postcode (e.g. \"9021\") to list individual stores."
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "hu",
+       "en"
+      ],
+      "description": "Language of the content: hu (Hungarian, default) or en (English)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60,
+      "description": "Maximum number of stores listed for a city (default 30)."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-28T20:12:52.141Z",
+   "lastSeenAt": "2026-12-28T20:12:52.141Z",
+   "removedAt": null
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "host": "cobra.hu",
+ "docs": {
+  "url": "https://cobra.hu/mcp-es-ai/",
+  "finalUrl": "https://cobra.hu/mcp-es-ai/",
+  "httpStatus": 200,
+  "title": "MCP és AI: CobraConto.NET mesterséges intelligenciával | Cobra Computer Kft.",
+  "description": "A Cobra MCP szerverrel a CobraConto.NET adatai a ChatGPT-ből, a Claude-ból és más MCP-képes AI-asszisztensekből is lekérdezhetők, a felhasználó jogosultságai szerint, helyi vagy webes kapcsolattal.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": null,
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:17.207Z",
+ "lastProbeAt": "2026-12-24T23:54:17.207Z",
+ "firstOkAt": "2026-12-24T23:54:17.207Z",
+ "lastOkAt": "2026-12-24T23:54:17.207Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": null,
+ "tools": []
+}

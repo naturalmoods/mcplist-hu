@@ -1,0 +1,28 @@
+{
+ "host": "nexthub.hu",
+ "docs": {
+  "url": "https://nexthub.hu/tudastar/hosting-ai-ugynokkel-mcp-claude-code-cursor",
+  "finalUrl": "https://nexthub.hu/tudastar/hosting-ai-ugynokkel-mcp-claude-code-cursor",
+  "httpStatus": 200,
+  "title": "MCP-szerver hostinghoz: Claude Code, Cursor | NextHub",
+  "description": "Mi az MCP, mit tud egy hosting-platform MCP-szervere, hogyan kötöd be a Claude Code-ba vagy a Cursorba, és milyen jogosultságot adj az AI-ügynöknek.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": null,
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:20.767Z",
+ "lastProbeAt": "2026-12-24T23:54:20.767Z",
+ "firstOkAt": "2026-12-24T23:54:20.767Z",
+ "lastOkAt": "2026-12-24T23:54:20.767Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": null,
+ "tools": []
+}

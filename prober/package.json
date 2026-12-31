@@ -1,0 +1,15 @@
+{
+  "name": "mcplist-hu-prober",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "mcplist.hu prober: hivatalos MCP szerverek mérése, böngésző nélkül",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "probe": "node bin/mcp-probe.js",
+    "test": "node --test test/*.test.js"
+  }
+}

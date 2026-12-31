@@ -1,0 +1,28 @@
+{
+ "host": "gitjog.remenyfarm.hu",
+ "docs": {
+  "url": "https://gitjog.remenyfarm.hu/agenteknek",
+  "finalUrl": "https://gitjog.remenyfarm.hu/agenteknek",
+  "httpStatus": 200,
+  "title": "MCP-szerver, API és értesítés a törvényváltozásokról · GitJog",
+  "description": "MCP-szerver, REST API, RSS és git a magyar törvények változásfigyeléséhez — AI-agenteknek, szkripteknek és RSS-olvasóknak, kulcs és regisztráció nélkül.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://gitjog.remenyfarm.hu/api/mcp",
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-25T07:43:28.753Z",
+ "lastProbeAt": "2026-12-25T07:43:28.753Z",
+ "firstOkAt": "2026-12-25T07:43:28.753Z",
+ "lastOkAt": "2026-12-25T07:43:28.753Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": "endpoint:robots-disallow:*",
+ "tools": []
+}

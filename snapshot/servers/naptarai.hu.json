@@ -1,0 +1,28 @@
+{
+ "host": "naptarai.hu",
+ "docs": {
+  "url": "https://naptarai.hu/mcp",
+  "finalUrl": "https://naptarai.hu/mcp",
+  "httpStatus": 200,
+  "title": "NaptárAI",
+  "description": null,
+  "lang": "hu",
+  "mentionsMcp": false
+ },
+ "endpointUrl": "https://mcp.naptarai.hu/mcp",
+ "transport": null,
+ "auth": "unknown",
+ "level": null,
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:20.853Z",
+ "lastProbeAt": "2026-12-24T23:54:20.853Z",
+ "firstOkAt": null,
+ "lastOkAt": null,
+ "endpointOkAt": null,
+ "missStreak": 1,
+ "httpStatus": 405,
+ "lastError": "endpoint:http-405",
+ "tools": []
+}

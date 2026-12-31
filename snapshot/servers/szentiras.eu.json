@@ -1,0 +1,28 @@
+{
+ "host": "szentiras.eu",
+ "docs": {
+  "url": "https://szentiras.eu/api",
+  "finalUrl": "https://szentiras.eu/api",
+  "httpStatus": 200,
+  "title": "API és MCP szerver | Szentírás",
+  "description": "A Szentírás.eu MCP szervere és nyílt REST API-ja: kösd be a bibliai szövegeket az AI-kliensedbe (Claude, ChatGPT), vagy érd el programozottan a fordításokat, a keresést és az eredeti görög Újszövetséget. Az API kulcs önkiszolgáló módon, azonnal létrehozható.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": null,
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:21.729Z",
+ "lastProbeAt": "2026-12-24T23:54:21.729Z",
+ "firstOkAt": "2026-12-24T23:54:21.729Z",
+ "lastOkAt": "2026-12-24T23:54:21.729Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": null,
+ "tools": []
+}

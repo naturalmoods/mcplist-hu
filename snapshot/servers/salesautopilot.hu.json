@@ -1,0 +1,28 @@
+{
+ "host": "salesautopilot.hu",
+ "docs": {
+  "url": "https://www.salesautopilot.hu/funkciok/mcp-ai-asszisztens-integracio",
+  "finalUrl": "https://www.salesautopilot.hu/funkciok/mcp-ai-asszisztens-integracio",
+  "httpStatus": 200,
+  "title": "MCP – AI asszisztens integráció jelentése és használata I Marketing szótár a SAPI-tól",
+  "description": null,
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": null,
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:23.055Z",
+ "lastProbeAt": "2026-12-24T23:54:23.055Z",
+ "firstOkAt": "2026-12-24T23:54:23.055Z",
+ "lastOkAt": "2026-12-24T23:54:23.055Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": null,
+ "tools": []
+}

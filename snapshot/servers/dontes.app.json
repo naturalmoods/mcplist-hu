@@ -1,0 +1,28 @@
+{
+ "host": "dontes.app",
+ "docs": {
+  "url": "https://dontes.app/en/for-ai-agents",
+  "finalUrl": "https://dontes.app/en/for-ai-agents",
+  "httpStatus": 200,
+  "title": "dontes.app: information for AI agents",
+  "description": "What dontes.app is and is not, its sources and MCP courts values, parts of the site, MCP connection, tools and daily limits, citation, data handling and crawler rules. For AI assistants, AI search engines and agents.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://dontes.app/mcp",
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:17.529Z",
+ "lastProbeAt": "2026-12-24T23:54:17.529Z",
+ "firstOkAt": "2026-12-24T23:54:17.529Z",
+ "lastOkAt": "2026-12-24T23:54:17.529Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": "endpoint:robots-disallow:*",
+ "tools": []
+}

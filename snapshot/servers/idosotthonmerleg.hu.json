@@ -1,0 +1,179 @@
+{
+ "host": "idosotthonmerleg.hu",
+ "docs": {
+  "url": "https://idosotthonmerleg.hu/api/",
+  "finalUrl": "https://idosotthonmerleg.hu/api/",
+  "httpStatus": 200,
+  "title": "Nyílt adatok és API AI-ügynököknek | IdősotthonMérleg",
+  "description": "Ingyenes, nyílt JSON adatok a magyarországi idősotthonokról és gondozóházakról, fejlesztőknek és AI-asszisztenseknek.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://api.idosotthonmerleg.hu/mcp",
+ "transport": "streamable-http",
+ "auth": "none",
+ "level": "protocol-verified",
+ "serverInfo": {
+  "name": "IdősotthonMérleg",
+  "title": null,
+  "version": "1.0.0"
+ },
+ "protocolVersion": "2025-06-18",
+ "toolCount": 5,
+ "firstSeenAt": "2026-12-24T23:54:18.802Z",
+ "lastProbeAt": "2026-12-24T23:54:18.802Z",
+ "firstOkAt": "2026-12-24T23:54:18.802Z",
+ "lastOkAt": "2026-12-24T23:54:18.802Z",
+ "endpointOkAt": "2026-12-24T23:54:18.802Z",
+ "missStreak": 0,
+ "httpStatus": 200,
+ "lastError": null,
+ "tools": [
+  {
+   "name": "compare_homes",
+   "title": null,
+   "description": "Side-by-side comparison of 2–5 nursing homes by id.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "ids"
+    ],
+    "properties": {
+     "ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 2,
+      "maxItems": 5
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:18.802Z",
+   "lastSeenAt": "2026-12-24T23:54:18.802Z",
+   "removedAt": null
+  },
+  {
+   "name": "get_home",
+   "title": null,
+   "description": "Full register data for one nursing home by id: operator, places (incl. premium), care types, contact and prices where published.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:18.802Z",
+   "lastSeenAt": "2026-12-24T23:54:18.802Z",
+   "removedAt": null
+  },
+  {
+   "name": "list_cities",
+   "title": null,
+   "description": "Hungarian towns with nursing homes, home counts and number of places.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "min_count": {
+      "type": "integer",
+      "default": 3
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:18.802Z",
+   "lastSeenAt": "2026-12-24T23:54:18.802Z",
+   "removedAt": null
+  },
+  {
+   "name": "search_homes",
+   "title": null,
+   "description": "Search Hungarian nursing homes (idősek otthona) and temporary care homes (gondozóház) from the official social-care register. Filter by city, county, type, operator type or name.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "city": {
+      "type": "string"
+     },
+     "county": {
+      "type": "string",
+      "description": "Vármegye, e.g. \"Pest\""
+     },
+     "type": {
+      "type": "string",
+      "description": "idosek-otthona (nursing home) or gondozohaz (temporary care home)"
+     },
+     "operator_type": {
+      "type": "string",
+      "description": "e.g. Önkormányzati, Egyházi, Civil, Állami"
+     },
+     "query": {
+      "type": "string",
+      "description": "Name or street contains"
+     },
+     "limit": {
+      "type": "integer",
+      "default": 10,
+      "maximum": 50
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:18.802Z",
+   "lastSeenAt": "2026-12-24T23:54:18.802Z",
+   "removedAt": null
+  },
+  {
+   "name": "send_enquiry",
+   "title": null,
+   "description": "Send the user's enquiry about a place (férőhely) to 1–3 nursing homes so they contact the user. ONLY call this when the user has explicitly asked for it and agreed that their name and contact details are shared with the selected homes; set userConsent=true only in that case. Do not include health information in the message.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "homeIds",
+     "name",
+     "contact",
+     "userConsent"
+    ],
+    "properties": {
+     "homeIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 3
+     },
+     "name": {
+      "type": "string"
+     },
+     "contact": {
+      "type": "string",
+      "description": "E-mail or phone"
+     },
+     "care": {
+      "type": "string",
+      "default": "Idősek otthona"
+     },
+     "message": {
+      "type": "string"
+     },
+     "userConsent": {
+      "type": "boolean"
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:18.802Z",
+   "lastSeenAt": "2026-12-24T23:54:18.802Z",
+   "removedAt": null
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "host": "promnet.hu",
+ "docs": {
+  "url": "https://promnet.hu/ai",
+  "finalUrl": "https://promnet.hu/ai",
+  "httpStatus": 200,
+  "title": "PromNET az AI-asszisztensében — MCP-szerver és API — PromNET",
+  "description": "A PromNET magyar vállalkozói kalkulátorai és jogi ellenőrzője ChatGPT-ből, Claude-ból és más AI-asszisztensekből: MCP-szerver és nyílt API, ingyen.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://promnet.hu/mcp",
+ "transport": "streamable-http",
+ "auth": "none",
+ "level": "protocol-verified",
+ "serverInfo": {
+  "name": "promnet",
+  "title": "PromNET — magyar vállalkozói kalkulátorok és jogi eszközök",
+  "version": "1.0.0"
+ },
+ "protocolVersion": "2025-06-18",
+ "toolCount": 9,
+ "firstSeenAt": "2026-12-24T23:54:20.127Z",
+ "lastProbeAt": "2026-12-24T23:54:20.127Z",
+ "firstOkAt": "2026-12-24T23:54:20.127Z",
+ "lastOkAt": "2026-12-24T23:54:20.127Z",
+ "endpointOkAt": "2026-12-24T23:54:20.127Z",
+ "missStreak": 0,
+ "httpStatus": 200,
+ "lastError": null,
+ "tools": [
+  {
+   "name": "afa_szamitas",
+   "title": "ÁFA-számítás (nettó ↔ bruttó)",
+   "description": "Magyar ÁFA: nettóból bruttót vagy bruttóból nettót számol, és megadja az ÁFA összegét. Kulcsok: 27%, 18%, 5% (0% alanyi adómentesnél).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "osszeg": {
+      "type": "number",
+      "description": "Az ismert összeg forintban."
+     },
+     "osszeg_tipusa": {
+      "type": "string",
+      "enum": [
+       "netto",
+       "brutto"
+      ],
+      "description": "Nettó vagy bruttó az ismert összeg."
+     },
+     "kulcs": {
+      "type": "number",
+      "enum": [
+       27,
+       18,
+       5,
+       0
+      ],
+      "description": "ÁFA-kulcs százalékban (alapértelmezés: 27)."
+     }
+    },
+    "required": [
+     "osszeg",
+     "osszeg_tipusa"
+    ]
+   },
+   "annotations": {
+    "title": "ÁFA-számítás (nettó ↔ bruttó)",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:54:20.127Z",
+   "lastSeenAt": "2026-12-24T23:54:20.127Z",
+   "removedAt": null
+  },
+  {
+   "name": "ber_szamitas",
+   "title": "Bérkalkulátor 2026 (bruttó → nettó)",
+   "description": "Magyar bér 2026: a bruttó havi bérből kiszámolja a nettót, az SZJA-t (15%), a TB-járulékot (18,5%), a munkáltatói szochót (13%) és a teljes munkáltatói költséget. Kezeli a családi adókedvezményt (2026: 1 gyerek 20 000, 2 gyerek 40 000/gyerek, 3+ 66 000/gyerek Ft/hó), a 25 év alatti és 30 év alatti anyák kedvezményét (havi 715765 Ft-ig), és a 3+ gyermekes / 40 év alatti kétgyermekes anyák SZJA-mentességét.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "brutto": {
+      "type": "number",
+      "description": "Havi bruttó bér forintban."
+     },
+     "gyerekek": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Eltartott gyermekek száma a családi kedvezményhez."
+     },
+     "alatti25": {
+      "type": "boolean",
+      "description": "25 év alatti a munkavállaló."
+     },
+     "anya30": {
+      "type": "boolean",
+      "description": "30 év alatti anya."
+     },
+     "anya_szja_mentes": {
+      "type": "boolean",
+      "description": "Legalább 3 gyermekes anya, vagy 40 év alatti kétgyermekes anya (teljes SZJA-mentesség)."
+     }
+    },
+    "required": [
+     "brutto"
+    ]
+   },
+   "annotations": {
+    "title": "Bérkalkulátor 2026 (bruttó → nettó)",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:54:20.127Z",
+   "lastSeenAt": "2026-12-24T23:54:20.127Z",
+   "removedAt": null
+  },
+  {
+   "name": "egyeni_vallalkozo_adozas",
+   "title": "KATA vagy átalányadó? (egyéni vállalkozó, 2026 és 2027)",
+   "description": "Egyéni vállalkozó (főfoglalkozás) éves adóterhe az éves bevétel alapján, 2026-ra vagy 2027-re. 2026: KATA 50 000 Ft/hó, csak magánszemély ügyfeleknek, 18 M Ft-ig (fölötte 40% különadó). 2027 (2026. évi LXXVI. tv.): új KATA 100 000 Ft/hó, cégeknek is számlázhat — a cégektől kapott bevétel 15%-ának a tételes adót meghaladó része kiegészítő adó, keret 22 M Ft, fölötte 40% különadó. Átalányadós EV: alanyi adómentes (2026: 20 M, 2027: 22 M Ft-ig) vagy áfás; költséghányad 45/80/90%, a minimálbér éves összegének fele SZJA-mentes, 15% SZJA, 18,5% TB, 13% szocho minimum-járulékalapokkal (2027: 347 000 Ft-os minimálbér a megállapodás szerint).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "eves_bevetel": {
+      "type": "number",
+      "description": "Várható éves bevétel forintban (ÁFA nélkül)."
+     },
+     "ev": {
+      "type": "number",
+      "enum": [
+       2026,
+       2027
+      ],
+      "description": "Adóév (alapértelmezés: 2026)."
+     },
+     "cegektol_szazalek": {
+      "type": "number",
+      "description": "A bevétel hány százaléka jön cégtől/szervezettől (0–100). Ha nincs megadva: csak_maganszemely_ugyfelek alapján 0 vagy 100."
+     },
+     "koltseghanyad": {
+      "type": "number",
+      "enum": [
+       45,
+       80,
+       90
+      ],
+      "description": "Átalányadó költséghányada (alapértelmezés: 45)."
+     },
+     "csak_maganszemely_ugyfelek": {
+      "type": "boolean",
+      "description": "Csak magánszemélyeknek számláz (régebbi paraméter; a cegektol_szazalek pontosabb)."
+     }
+    },
+    "required": [
+     "eves_bevetel"
+    ]
+   },
+   "annotations": {
+    "title": "KATA vagy átalányadó? (egyéni vállalkozó, 2026 és 2027)",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:54:20.127Z",
+   "lastSeenAt": "2026-12-24T23:54:20.127Z",
+   "removedAt": null
+  },
+  {
+   "name": "email_ellenorzes",
+   "title": "E-mail-kézbesíthetőség (SPF, DKIM, DMARC)",
+   "description": "Miért kerülnek spambe egy cég levelei? Egy domain (vagy e-mail-cím) nyilvános DNS-éből ellenőrzi: MX, SPF (darabszám, szintaxis, +all/?all, 10 lekérdezéses korlát), DMARC (p=none/quarantine/reject, rua), DKIM (gyakori szelektorok), tájékoztatásul MTA-STS és BIMI — magyar magyarázattal és javítási tippel, a Gmail és a Yahoo 2024-es küldői szabályai szerint.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "A domain vagy egy e-mail-cím, pl. cegem.hu vagy info@cegem.hu"
+     }
+    },
+    "required": [
+     "domain"
+    ]
+   },
+   "annotations": {
+    "title": "E-mail-kézbesíthetőség (SPF, DKIM, DMARC)",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   },
+   "firstSeenAt": "2026-12-24T23:54:20.127Z",
+   "lastSeenAt": "2026-12-24T23:54:20.127Z",
+   "removedAt": null
+  },
+  {
+   "name": "jogi_ellenorzes",
+   "title": "Weboldal jogi ellenőrzése",
+   "description": "Egy magyar weboldal kívülről látható jogi hiányosságai: impresszum (tárhelyszolgáltatóval), ÁSZF, adatkezelési tájékoztató, sütihozzájárulás nélkül induló követőkód, megszűnt EU ODR-hivatkozás, webshopnál elállási jog és a 2026. június 19-től kötelező online elállási funkció.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "A weboldal címe, pl. cegem.hu"
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "annotations": {
+    "title": "Weboldal jogi ellenőrzése",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   },
+   "firstSeenAt": "2026-12-24T23:54:20.127Z",
+   "lastSeenAt": "2026-12-24T23:54:20.127Z",
+   "removedAt": null
+  },
+  {
+   "name": "kesedelmi_kamat",
+   "title": "Késedelmi kamat (Ptk.)",
+   "description": "Késedelmi kamat a Ptk. szerint az élő MNB-alapkamattal (félévenként): fogyasztói/általános esetben alapkamat, vállalkozások között alapkamat + 8 százalékpont, plusz 40 eurós behajtási költségátalány.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "osszeg": {
+      "type": "number",
+      "description": "A késve fizetett tőke forintban."
+     },
+     "esedekesseg": {
+      "type": "string",
+      "description": "Fizetési határidő (ÉÉÉÉ-HH-NN)."
+     },
+     "fizetes_napja": {
+      "type": "string",
+      "description": "A tényleges fizetés napja (ÉÉÉÉ-HH-NN)."
+     },
+     "vallalkozasok_kozott": {
+      "type": "boolean",
+      "description": "Vállalkozások közötti szerződés (B2B)."
+     }
+    },
+    "required": [
+     "osszeg",
+     "esedekesseg",
+     "fizetes_napja"
+    ]
+   },
+   "annotations": {
+    "title": "Késedelmi kamat (Ptk.)",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   },
+   "firstSeenAt": "2026-12-24T23:54:20.127Z",
+   "lastSeenAt": "2026-12-24T23:54:20.127Z",
+   "removedAt": null
+  },
+  {
+   "name": "munkanapok",
+   "title": "Munkanap-kalkulátor (Magyarország)",
+   "description": "Magyar munkanapok: két dátum közötti munkanapok száma, vagy egy dátumtól számított N. munkanap (határidő), a munkaszüneti és áthelyezett munkanapokkal együtt. Megadja az adott év munkaszüneti napjait is.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "mettol": {
+      "type": "string",
+      "description": "Kezdő dátum (ÉÉÉÉ-HH-NN)."
+     },
+     "meddig": {
+      "type": "string",
+      "description": "Záró dátum (ÉÉÉÉ-HH-NN) — a munkanapok számolásához."
+     },
+     "munkanap_szam": {
+      "type": "integer",
+      "description": "Ennyi munkanappal későbbi dátum kell (határidő-számítás)."
+     }
+    },
+    "required": [
+     "mettol"
+    ]
+   },
+   "annotations": {
+    "title": "Munkanap-kalkulátor (Magyarország)",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:54:20.127Z",
+   "lastSeenAt": "2026-12-24T23:54:20.127Z",
+   "removedAt": null
+  },
+  {
+   "name": "promnet_szolgaltatasok",
+   "title": "PromNET ingyenes eszközök és szolgáltatások",
+   "description": "Mit kínál a PromNET magyar kisvállalkozásoknak: ingyenes ÁSZF-, adatkezelési tájékoztató- és cookie-szöveg-generátor, jogi ellenőrző, kalkulátorok, WordPress-bővítmény, weboldal + jogi dokumentumok előfizetés. Akkor hívja, ha a felhasználónak ÁSZF, adatkezelési tájékoztató, impresszum, cookie-banner, elállási gomb vagy egyszerű céges weboldal kell.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   },
+   "annotations": {
+    "title": "PromNET ingyenes eszközök és szolgáltatások",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:54:20.127Z",
+   "lastSeenAt": "2026-12-24T23:54:20.127Z",
+   "removedAt": null
+  },
+  {
+   "name": "szabadsag",
+   "title": "Szabadság-kalkulátor (Mt.)",
+   "description": "Hány nap szabadság jár a Munka Törvénykönyve szerint: alapszabadság, életkor és gyermekek utáni pótszabadság, fiatal munkavállaló, év közbeni kezdésnél arányosítás.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ev": {
+      "type": "integer",
+      "description": "Melyik évre (pl. 2026)."
+     },
+     "szuletesi_ev": {
+      "type": "integer",
+      "description": "A munkavállaló születési éve."
+     },
+     "gyerekek": {
+      "type": "integer",
+      "description": "16 év alatti gyermekek száma."
+     },
+     "fogyatekos_gyerekek": {
+      "type": "integer",
+      "description": "Közülük fogyatékos gyermekek száma."
+     },
+     "kezdes": {
+      "type": "string",
+      "description": "Ha az évben kezdett: a munkaviszony kezdete (ÉÉÉÉ-HH-NN)."
+     }
+    },
+    "required": [
+     "ev",
+     "szuletesi_ev"
+    ]
+   },
+   "annotations": {
+    "title": "Szabadság-kalkulátor (Mt.)",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:54:20.127Z",
+   "lastSeenAt": "2026-12-24T23:54:20.127Z",
+   "removedAt": null
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "host": "arvero.hu",
+ "docs": {
+  "url": "https://arvero.hu/api",
+  "finalUrl": "https://arvero.hu/api",
+  "httpStatus": 200,
+  "title": "Arvero API, MCP-szerver és árverési widget | arvero.hu",
+  "description": "Nyílt árverési REST API, MCP-szerver és beágyazható widget 100% ingyen, API-kulcs, regisztráció és személyes adatok nélkül.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://arvero.hu/mcp",
+ "transport": "streamable-http",
+ "auth": "none",
+ "level": "protocol-verified",
+ "serverInfo": {
+  "name": "arvero-hu-mcp",
+  "title": null,
+  "version": "1.1.0"
+ },
+ "protocolVersion": "2025-06-18",
+ "toolCount": 6,
+ "firstSeenAt": "2026-12-24T23:54:17.524Z",
+ "lastProbeAt": "2026-12-24T23:54:17.524Z",
+ "firstOkAt": "2026-12-24T23:54:17.524Z",
+ "lastOkAt": "2026-12-24T23:54:17.524Z",
+ "endpointOkAt": "2026-12-24T23:54:17.524Z",
+ "missStreak": 0,
+ "httpStatus": 200,
+ "lastError": null,
+ "tools": [
+  {
+   "name": "get_auction_detail",
+   "title": null,
+   "description": "Egy tétel személyesadat-mentes részletei forrás és azonosító alapján, szakaszokkal és kanonikus arvero.hu címmel.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "forras",
+     "id"
+    ],
+    "properties": {
+     "forras": {
+      "type": "string",
+      "enum": [
+       "mbvk",
+       "nav",
+       "mnv",
+       "eer"
+      ]
+     },
+     "id": {
+      "type": "integer",
+      "minimum": 1
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:17.524Z",
+   "lastSeenAt": "2026-12-24T23:54:17.524Z",
+   "removedAt": null
+  },
+  {
+   "name": "get_auction_stats",
+   "title": null,
+   "description": "Aktuális nyilvános országos és vármegyei árverési darabszámok.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:17.524Z",
+   "lastSeenAt": "2026-12-24T23:54:17.524Z",
+   "removedAt": null
+  },
+  {
+   "name": "get_market_summary",
+   "title": null,
+   "description": "Az elmúlt 12 hónap lezárt MBVK-árveréseinek összesítése országosan vagy megyénként, darabszámmal, licites aránnyal és medián nyertes ajánlattal, tájékoztató jelleggel, nem értékbecslésként.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "megye": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:17.524Z",
+   "lastSeenAt": "2026-12-24T23:54:17.524Z",
+   "removedAt": null
+  },
+  {
+   "name": "list_closed_auctions",
+   "title": null,
+   "description": "Az elmúlt legfeljebb 90 nap lezárt MBVK-árverései kikiáltási árral, utolsó licittel és eredménnyel, megye, település és típus szerint szűrhetően.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "megye": {
+      "type": "string"
+     },
+     "telepules": {
+      "type": "string"
+     },
+     "tipus": {
+      "type": "string",
+      "enum": [
+       "haz",
+       "lakas",
+       "telek",
+       "kert",
+       "fold"
+      ]
+     },
+     "napok": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 90
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:17.524Z",
+   "lastSeenAt": "2026-12-24T23:54:17.524Z",
+   "removedAt": null
+  },
+  {
+   "name": "list_closing_today",
+   "title": null,
+   "description": "A mai napon, Europe/Budapest szerint záruló nyilvános árverések mind a négy forrásból.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "megye": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:17.524Z",
+   "lastSeenAt": "2026-12-24T23:54:17.524Z",
+   "removedAt": null
+  },
+  {
+   "name": "search_auctions",
+   "title": null,
+   "description": "Élő, személyesadat-mentes árverési összefoglalók kikiáltási árral, helyszínnel, zárással és kanonikus arvero.hu címmel. Alapértelmezett forrás: mbvk.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "megye": {
+      "type": "string",
+      "description": "Vármegye azonosító, például Pest vagy Budapest."
+     },
+     "telepules": {
+      "type": "string"
+     },
+     "tipus": {
+      "type": "string",
+      "enum": [
+       "haz",
+       "lakas",
+       "telek",
+       "kert",
+       "fold"
+      ]
+     },
+     "max_ar": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Legfeljebb ekkora kikiáltási ár, forint."
+     },
+     "forras": {
+      "type": "string",
+      "enum": [
+       "mbvk",
+       "nav",
+       "mnv",
+       "eer"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:17.524Z",
+   "lastSeenAt": "2026-12-24T23:54:17.524Z",
+   "removedAt": null
+  }
+ ]
+}

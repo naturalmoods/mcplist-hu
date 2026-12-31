@@ -1,0 +1,28 @@
+{
+ "host": "ipon.hu",
+ "docs": {
+  "url": "https://ipon.hu/hello-mcp",
+  "finalUrl": "https://ipon.hu/hello-mcp",
+  "httpStatus": 200,
+  "title": "Vásárolj az iPonon a kedvenc AI asszisztenseddel - iPon.hu",
+  "description": "Kapcsold össze a Claude-ot, a ChatGPT-t vagy a Grokot az iPon-fiókoddal: termékkeresés a saját áraiddal, összehasonlítás, kosár, rendelések követése és rendelés leadása.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://ipon.hu/mcp",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:18.059Z",
+ "lastProbeAt": "2026-12-24T23:54:18.059Z",
+ "firstOkAt": "2026-12-24T23:54:18.059Z",
+ "lastOkAt": "2026-12-24T23:54:18.059Z",
+ "endpointOkAt": "2026-12-24T23:54:18.059Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

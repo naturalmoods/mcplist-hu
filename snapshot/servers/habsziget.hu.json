@@ -1,0 +1,28 @@
+{
+ "host": "habsziget.hu",
+ "docs": {
+  "url": "https://habsziget.hu/",
+  "finalUrl": "https://habsziget.hu/",
+  "httpStatus": 200,
+  "title": "Habsziget – Egyedi hungarocell dekorációk és feliratok",
+  "description": "Valósítsd meg az ötleteid velünk! Egyedi hungarocell alapformák, dekorációk, betűk és feliratok nagy választékban, rövid határidővel!",
+  "lang": "hu",
+  "mentionsMcp": false
+ },
+ "endpointUrl": "https://habsziget.hu/presta_plus/ai_interface/mcp_public.php",
+ "transport": null,
+ "auth": "unknown",
+ "level": null,
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:17.787Z",
+ "lastProbeAt": "2026-12-24T23:54:17.787Z",
+ "firstOkAt": null,
+ "lastOkAt": null,
+ "endpointOkAt": null,
+ "missStreak": 1,
+ "httpStatus": null,
+ "lastError": "endpoint:robots-disallow:*",
+ "tools": []
+}

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../../site.json';
+---
+<Base title="Szolgáltatás beküldése" description="Küldd be a hiányzó magyar MCP szervert: megnézzük, és ha megfelel a feltételeknek, felvesszük a katalógusba.">
+  <div class="prose">
+    <h1>Szolgáltatás beküldése</h1>
+    <p>Hiányzik egy magyar szolgáltatás, amelynek hivatalos MCP szervere van? Add meg annak az oldalnak a címét, ahol a szolgáltató leírja a csatlakozást. Átnézzük, és ha megfelel a <a href="/meres/#katalogus">feltételeknek</a>, felvesszük a katalógusba.</p>
+    <!-- Az eredményt a Function a #hash-ben adja vissza; JS nélkül a :target mutatja. -->
+    <p id="koszonjuk" class="result" role="status" tabindex="-1">Köszönjük, megkaptuk. Hamarosan átnézzük.</p>
+    <p id="hibas-cim" class="result" role="alert" tabindex="-1">Ezt a címet nem tudtuk értelmezni. Így add meg: <code>pelda.hu/mcp</code> vagy <code>https://pelda.hu/mcp</code>.</p>
+    <p id="hiba" class="result" role="alert" tabindex="-1">Most nem sikerült elmenteni. Próbáld újra később, vagy írj a <a href={`mailto:${site.contact}`}>{site.contact}</a> címre.</p>
+    <form class="send" method="post" action="/bekuldes">
+      <label for="oldal">Az MCP leírás címe</label>
+      <div class="send-row">
+        <input id="oldal" name="oldal" type="text" inputmode="url" autocomplete="off" placeholder="pelda.hu/mcp" required maxlength="300" spellcheck="false" autocapitalize="off" aria-describedby="megjegyzes" />
+        <button type="submit" class="go">Beküldöm</button>
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label>Ezt hagyd üresen <input name="hp_uzenet" type="text" tabindex="-1" autocomplete="new-password" /></label>
+      </div>
+    </form>
+    <p id="megjegyzes" class="note">Csak a címet tároljuk, nevet és e-mail címet nem kérünk.</p>
+  </div>
+</Base>
+<script>
+  // Hiba után visszaírjuk a beírt címet, hogy ne kelljen újra begépelni.
+  const KEY = 'mcplist-bekuldes';
+  const input = document.querySelector<HTMLInputElement>('#oldal')!;
+  input.form!.addEventListener('submit', () => { try { sessionStorage.setItem(KEY, input.value); } catch {} });
+  const result = ['#koszonjuk', '#hibas-cim', '#hiba'].find((h) => h === location.hash);
+  if (result) {
+    try {
+      if (result === '#koszonjuk') sessionStorage.removeItem(KEY);
+      else input.value ||= sessionStorage.getItem(KEY) ?? '';
+    } catch {}
+    document.querySelector<HTMLElement>(result)!.focus({ preventScroll: true });
+  }
+</script>

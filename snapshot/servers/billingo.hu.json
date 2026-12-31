@@ -1,0 +1,28 @@
+{
+ "host": "billingo.hu",
+ "docs": {
+  "url": "https://www.billingo.hu/",
+  "finalUrl": "https://www.billingo.hu/",
+  "httpStatus": 200,
+  "title": "Billingo, a kedvenc online számlázód",
+  "description": "A Billingo online számlázó rendszere gyors, NAV-kompatibilis és tele van automatizmusokkal, amik leveszik a terhet a válladról. Próbáld ki most!",
+  "lang": "hu",
+  "mentionsMcp": false
+ },
+ "endpointUrl": "https://mcp.billingo.hu/mcp",
+ "transport": null,
+ "auth": "unknown",
+ "level": null,
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:18.148Z",
+ "lastProbeAt": "2026-12-24T23:54:18.148Z",
+ "firstOkAt": null,
+ "lastOkAt": null,
+ "endpointOkAt": null,
+ "missStreak": 1,
+ "httpStatus": 401,
+ "lastError": "endpoint:http-401",
+ "tools": []
+}

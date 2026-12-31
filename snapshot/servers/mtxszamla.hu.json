@@ -1,0 +1,28 @@
+{
+ "host": "mtxszamla.hu",
+ "docs": {
+  "url": "https://mtxszamla.hu/ai-szamlazas-mcp",
+  "finalUrl": "https://mtxszamla.hu/ai-szamlazas-mcp",
+  "httpStatus": 200,
+  "title": "MCP-számlázás AI-ügynökkel — MTX Számla",
+  "description": "Számlázás AI-ügynökkel, MCP-kapcsolaton: piszkozat, előnézet, jóváhagyás és NAV-adatszolgáltatás. Az MCP-t a cég adminisztrátora kapcsolja be.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://mtxszamla.hu/mcp",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:19.525Z",
+ "lastProbeAt": "2026-12-24T23:54:19.525Z",
+ "firstOkAt": "2026-12-24T23:54:19.525Z",
+ "lastOkAt": "2026-12-24T23:54:19.525Z",
+ "endpointOkAt": "2026-12-24T23:54:19.525Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

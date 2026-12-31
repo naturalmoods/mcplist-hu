@@ -1,0 +1,28 @@
+{
+ "host": "kifli.hu",
+ "docs": {
+  "url": "https://www.kifli.hu/mcp-docs",
+  "finalUrl": "https://www.kifli.hu/mcp-docs",
+  "httpStatus": 200,
+  "title": "Kifli MCP",
+  "description": "Minőségi, friss termékek nehéz táskák és sorban állás nélkül. 🥐 Online élelmiszer-rendelés házhoz szállítással. 🛒 Biztonságos kiszállítás egészen az…",
+  "lang": "hu-HU",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://mcp.kifli.hu/mcp",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:19.306Z",
+ "lastProbeAt": "2026-12-27T21:38:45.403Z",
+ "firstOkAt": "2026-12-27T21:38:45.403Z",
+ "lastOkAt": "2026-12-27T21:38:45.403Z",
+ "endpointOkAt": "2026-12-27T21:38:45.403Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

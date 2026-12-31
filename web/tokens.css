@@ -1,0 +1,16 @@
+/* Meleg törtfehér, mint a webmcp.hu-n, de ott a kék, itt a cinóber az akcentus. */
+:root {
+  --font: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --paper: light-dark(#fbfaf8, #161412);
+  --raised: light-dark(#ffffff, #211e1b);
+  --tint: light-dark(#f3f1ed, #28241f);
+  --ink: light-dark(#171412, #f4f0eb);
+  --soft: light-dark(#57504b, #b9b0a7);
+  --rule: light-dark(#e3e0da, #3a352f);
+  --control: light-dark(#857d76, #81786f);
+  --accent: light-dark(#b8321a, #ff9478);
+  --on-accent: light-dark(#ffffff, #2a0d06);
+  /* Az elérhetőség jelzése: cinóberrel hibának látszana. */
+  --ok: light-dark(#176337, #7fcf9b);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}

@@ -1,0 +1,28 @@
+{
+ "host": "pyn.hu",
+ "docs": {
+  "url": "https://pyn.hu/tudastar/asszisztens/mcp-bekapcsolasa",
+  "finalUrl": "https://pyn.hu/tudastar/asszisztens/mcp-bekapcsolasa",
+  "httpStatus": 200,
+  "title": "Hogyan engedélyezem az MCP-kapcsolatokat a workspace-ben? · Pyn",
+  "description": "A Beállítások › AI oldalon a tulajdonos kapcsolja be az MCP-kapcsolatokat; utána bárki a saját fiókjával csatlakoztathatja a Claude-ot vagy más MCP-klienst. …",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://api.topyn.hu/mcp",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:20.557Z",
+ "lastProbeAt": "2026-12-24T23:54:20.557Z",
+ "firstOkAt": "2026-12-24T23:54:20.557Z",
+ "lastOkAt": "2026-12-24T23:54:20.557Z",
+ "endpointOkAt": "2026-12-24T23:54:20.557Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

@@ -1,0 +1,188 @@
+{
+ "host": "xfish.hu",
+ "docs": {
+  "url": "https://www.xfish.hu/",
+  "finalUrl": "https://www.xfish.hu/",
+  "httpStatus": 200,
+  "title": "Xfish Online Horgász Webáruház, Magazin | Xfish.hu",
+  "description": "Horgászat, Horgász webáruház, Horgász webshop, Online Horgászbolt, Horgász orsó, horgászbot, horgász szék, Akciós horgász szett",
+  "lang": "hu-hu",
+  "mentionsMcp": false
+ },
+ "endpointUrl": "https://www.xfish.hu/app/mcpapi.php",
+ "transport": "streamable-http",
+ "auth": "none",
+ "level": "protocol-verified",
+ "serverInfo": {
+  "name": "XFish Horgász Webáruház",
+  "title": null,
+  "version": "1.0.0"
+ },
+ "protocolVersion": "2025-03-26",
+ "toolCount": 4,
+ "firstSeenAt": "2026-12-24T23:54:22.187Z",
+ "lastProbeAt": "2026-12-24T23:54:22.187Z",
+ "firstOkAt": "2026-12-24T23:54:22.187Z",
+ "lastOkAt": "2026-12-24T23:54:22.187Z",
+ "endpointOkAt": "2026-12-24T23:54:22.187Z",
+ "missStreak": 0,
+ "httpStatus": 200,
+ "lastError": null,
+ "tools": [
+  {
+   "name": "get_categories",
+   "title": null,
+   "description": "Kategóriák listázása az XFish.hu webáruházból. Visszaadja a kategóriafát: ID, név, szülő, termékszám.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "webshop_id": {
+      "type": "integer",
+      "enum": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "default": 0,
+      "description": "Bolt ID: 0=Horgász, 1=Játék, 2=Kisállat, 3=Barkács (alapértelmezett: 0)"
+     },
+     "parent_id": {
+      "type": "integer",
+      "default": 0,
+      "description": "Szülő kategória ID (0 = legfelső szint)"
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:22.187Z",
+   "lastSeenAt": "2026-12-24T23:54:22.187Z",
+   "removedAt": null
+  },
+  {
+   "name": "get_manufacturers",
+   "title": null,
+   "description": "Gyártók/márkák listázása az XFish.hu webáruházból. Visszaadja a gyártó ID-kat, amelyek a search_products manufacturer_id paraméteréhez szükségesek.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "webshop_id": {
+      "type": "integer",
+      "enum": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "default": 0,
+      "description": "Bolt ID: 0=Horgász, 1=Játék, 2=Kisállat, 3=Barkács (alapértelmezett: 0)"
+     },
+     "search": {
+      "type": "string",
+      "description": "Gyártónév szűrés (opcionális, pl: \"shimano\", \"daiwa\")"
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:22.187Z",
+   "lastSeenAt": "2026-12-24T23:54:22.187Z",
+   "removedAt": null
+  },
+  {
+   "name": "get_product_details",
+   "title": null,
+   "description": "Egy adott termék részletes adatainak lekérdezése: név, ár, leírás, készlet, kép, gyártó, cikkszám.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "product_id": {
+      "type": "integer",
+      "description": "Termék ID (a search_products által visszaadott id mező)"
+     }
+    },
+    "required": [
+     "product_id"
+    ]
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:22.187Z",
+   "lastSeenAt": "2026-12-24T23:54:22.187Z",
+   "removedAt": null
+  },
+  {
+   "name": "search_products",
+   "title": null,
+   "description": "Termékkereső az XFish.hu horgász webáruházban. Keresés szöveg, kategória, gyártó, márka, ár és készlet alapján. Magyar és angol keresés is működik.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "default": "",
+      "description": "Keresőkifejezés — a termék típusa (pl: \"feeder bot\", \"bojli 20mm\", \"pergető orsó\"). Ha a brand-et is megadod, a query csak a típust tartalmazza."
+     },
+     "brand": {
+      "type": "string",
+      "description": "Márkanév szűrő (pl: \"Shimano\", \"Daiwa\", \"Fox\"). Pontos gyártóra szűr. Ha a query tartalmazza a márkát, az automatikusan felismeri."
+     },
+     "category_id": {
+      "type": "integer",
+      "description": "Kategória ID szűrés (a get_categories tool-ból kapott ID)"
+     },
+     "manufacturer_id": {
+      "type": "integer",
+      "description": "Gyártó ID szűrés (a get_manufacturers tool-ból kapott ID)"
+     },
+     "min_price": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Minimum bruttó ár (Ft)"
+     },
+     "max_price": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Maximum bruttó ár (Ft)"
+     },
+     "in_stock_only": {
+      "type": "boolean",
+      "default": true,
+      "description": "Csak raktáron lévő termékek (alapértelmezett: igen)"
+     },
+     "sort": {
+      "type": "string",
+      "enum": [
+       "relevance",
+       "price_asc",
+       "price_desc",
+       "name_asc"
+      ],
+      "default": "relevance",
+      "description": "Rendezés: relevance=releváns, price_asc=legolcsóbb, price_desc=legdrágább, name_asc=névsor"
+     },
+     "webshop_id": {
+      "type": "integer",
+      "enum": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "default": 0,
+      "description": "Bolt ID: 0=Horgász, 1=Játék, 2=Kisállat, 3=Barkács (alapértelmezett: 0)"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10,
+      "description": "Találatok száma (1-50, alapértelmezett: 10)"
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:22.187Z",
+   "lastSeenAt": "2026-12-24T23:54:22.187Z",
+   "removedAt": null
+  }
+ ]
+}

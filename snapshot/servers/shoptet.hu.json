@@ -1,0 +1,28 @@
+{
+ "host": "shoptet.hu",
+ "docs": {
+  "url": "https://alkalmazasok.shoptet.hu/mcp-core",
+  "finalUrl": "https://alkalmazasok.shoptet.hu/mcp-core",
+  "httpStatus": 200,
+  "title": "MCP - Shoptet Alkalmazások",
+  "description": "A webáruházad adataiból egyetlen, hétköznapi nyelven megfogalmazott kérdéssel kaphatsz választ, anélkül, hogy végig kellene böngészned az admin…",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": null,
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-25T07:43:28.633Z",
+ "lastProbeAt": "2026-12-25T07:43:28.633Z",
+ "firstOkAt": "2026-12-25T07:43:28.633Z",
+ "lastOkAt": "2026-12-25T07:43:28.633Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": null,
+ "tools": []
+}

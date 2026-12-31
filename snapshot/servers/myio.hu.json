@@ -1,0 +1,28 @@
+{
+ "host": "myio.hu",
+ "docs": {
+  "url": "https://myio.hu/hu/utmutatok/mcp",
+  "finalUrl": "https://myio.hu/hu/utmutatok/mcp",
+  "httpStatus": 200,
+  "title": "AI-asszisztens bekötése · myIO",
+  "description": "A myIO összekötése AI-asszisztenssel lépésről lépésre: Claude és ChatGPT, a myIO Cloudon át vagy a saját gépedről, a V3-tól a V4 Optáig, Macen és Windowson.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://mcp.myio.hu/mcp",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:20.441Z",
+ "lastProbeAt": "2026-12-24T23:54:20.441Z",
+ "firstOkAt": "2026-12-24T23:54:20.441Z",
+ "lastOkAt": "2026-12-24T23:54:20.441Z",
+ "endpointOkAt": "2026-12-24T23:54:20.441Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

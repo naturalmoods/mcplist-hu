@@ -1,0 +1,28 @@
+{
+ "host": "tacito.hu",
+ "docs": {
+  "url": "https://tacito.hu/mcp-szerver",
+  "finalUrl": "https://tacito.hu/mcp-szerver",
+  "httpStatus": 200,
+  "title": "TACITo MCP-szerver – számlázás AI-asszisztensből",
+  "description": "TACITo a Claude-ban és más AI-asszisztensekben: csatlakozó telepítés nélkül (web, asztali, telefon) vagy MCP-szerver; számlát keres, piszkozatot készít.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://tacito.hu/api/mcp",
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-25T07:43:29.283Z",
+ "lastProbeAt": "2026-12-25T07:43:29.283Z",
+ "firstOkAt": "2026-12-25T07:43:29.283Z",
+ "lastOkAt": "2026-12-25T07:43:29.283Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": "endpoint:http-401",
+ "tools": []
+}

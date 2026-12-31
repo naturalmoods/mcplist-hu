@@ -1,0 +1,28 @@
+{
+ "host": "eumoney.hu",
+ "docs": {
+  "url": "https://eumoney.hu/ai-integraciok",
+  "finalUrl": "https://eumoney.hu/ai-integraciok",
+  "httpStatus": 200,
+  "title": "AI-integrációk és gépi hozzáférés | EU Money",
+  "description": "EU Money-adatok Claude és Copilot Studio számára: nyilvános MCP-kapcsolat API-kulcs nélkül. Gépi kivonat, adatfrissesség és webes AI-keresési hozzáférés.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://eumoney.hu/chatgpt/mcp",
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:17.466Z",
+ "lastProbeAt": "2026-12-24T23:54:17.466Z",
+ "firstOkAt": "2026-12-24T23:54:17.466Z",
+ "lastOkAt": "2026-12-24T23:54:17.466Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": "endpoint:robots-disallow:*",
+ "tools": []
+}

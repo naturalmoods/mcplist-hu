@@ -1,0 +1,28 @@
+{
+ "host": "hellokontroll.hu",
+ "docs": {
+  "url": "https://hellokontroll.hu/jogkereso",
+  "finalUrl": "https://hellokontroll.hu/jogkereso",
+  "httpStatus": 200,
+  "title": "Jogkereső: ingyenes jogszabálykereső | HelloKontroll",
+  "description": "Ingyenes magyar jogszabálykereső könyvelőknek és adótanácsadóknak. Add hozzá egyszer a Claude-hoz vagy a ChatGPT-hez, és a hatályos szöveget idézi, nem a memóriából válaszol.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://jog.hellokontroll.hu/mcp",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:18.343Z",
+ "lastProbeAt": "2026-12-24T23:54:18.343Z",
+ "firstOkAt": "2026-12-24T23:54:18.343Z",
+ "lastOkAt": "2026-12-24T23:54:18.343Z",
+ "endpointOkAt": "2026-12-24T23:54:18.343Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

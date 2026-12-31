@@ -1,0 +1,192 @@
+{
+ "host": "ablakarajanlat.hu",
+ "docs": {
+  "url": "https://ablakarajanlat.hu/integraciok",
+  "finalUrl": "https://ablakarajanlat.hu/integraciok",
+  "httpStatus": 200,
+  "title": "Fejlesztői Integrációk | ablakarajanlat.hu",
+  "description": "OpenAPI leírás, publikus endpointok és query paraméterek az ablakarajanlat.hu AI és integrációs interfészeihez.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://ablakarajanlat.hu/api/mcp",
+ "transport": "streamable-http",
+ "auth": "none",
+ "level": "protocol-verified",
+ "serverInfo": {
+  "name": "ablakarajanlat-mcp",
+  "title": null,
+  "version": "0.1.0"
+ },
+ "protocolVersion": "2025-11-25",
+ "toolCount": 4,
+ "firstSeenAt": "2026-12-24T23:54:17.536Z",
+ "lastProbeAt": "2026-12-24T23:54:17.536Z",
+ "firstOkAt": "2026-12-24T23:54:17.536Z",
+ "lastOkAt": "2026-12-24T23:54:17.536Z",
+ "endpointOkAt": "2026-12-24T23:54:17.536Z",
+ "missStreak": 0,
+ "httpStatus": 200,
+ "lastError": null,
+ "tools": [
+  {
+   "name": "confirm_quote",
+   "title": null,
+   "description": "A request_quote MÁSODIK lépése: az ügyfél email-címére küldött 6 jegyű megerősítő kód beváltása. A kódot a FELHASZNÁLÓTÓL kérd el (a saját postafiókjában találja) — SOHA ne találd ki és ne próbálgasd (5 hibás próba után a kérés zárolódik). Sikeres megerősítés után jut el az ajánlatkérés a munkatársakhoz. Step 2 of request_quote: redeem the 6-digit email code obtained from the user.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "leadId": {
+      "type": "string",
+      "description": "A request_quote válaszában kapott leadId."
+     },
+     "code": {
+      "type": "string",
+      "description": "A felhasználó email-jére érkezett 6 jegyű kód (a felhasználótól kérd el)."
+     }
+    },
+    "required": [
+     "leadId",
+     "code"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:54:17.536Z",
+   "lastSeenAt": "2026-12-24T23:54:17.536Z",
+   "removedAt": null
+  },
+  {
+   "name": "get_price_estimate",
+   "title": null,
+   "description": "Tájékoztató bruttó (ÁFA-s) ár EGYEDI MÉRETŰ (méretre gyártott) műanyag ABLAKRA vagy AJTÓRA. Custom-size gross price — élőben számolt, nincs fix SKU; a szerkesztő (Genesis) kalkulátorával egyező ár. Ablak = Rehau Smart 70 profil, bukó-nyíló alapkivitel (130 cm szélesség felett kétszárnyú). Ajtó = egyedi IDEAL 4000 (Aluplast) ajtó alapkivitel, saját gyártás (a raktári CanDo ajtók külön, fix áron — ld. list_inventory). A végleges ár helyszíni felmérés után pontos. Forrás: ablakarajanlat.hu.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "width_cm": {
+      "type": "number",
+      "description": "Szélesség cm-ben",
+      "minimum": 20,
+      "maximum": 400
+     },
+     "height_cm": {
+      "type": "number",
+      "description": "Magasság cm-ben",
+      "minimum": 20,
+      "maximum": 400
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "window",
+       "door"
+      ],
+      "description": "window=ablak, door=egyedi ajtó",
+      "default": "window"
+     },
+     "glazing": {
+      "type": "string",
+      "enum": [
+       "double",
+       "triple"
+      ],
+      "description": "2 vagy 3 rétegű üveg"
+     },
+     "color": {
+      "type": "string",
+      "description": "Szín, pl. Fehér, Antracit, Aranytölgy"
+     },
+     "quantity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Darabszám"
+     }
+    },
+    "required": [
+     "width_cm",
+     "height_cm"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:54:17.536Z",
+   "lastSeenAt": "2026-12-24T23:54:17.536Z",
+   "removedAt": null
+  },
+  {
+   "name": "list_inventory",
+   "title": null,
+   "description": "Listázza az aktuálisan RAKTÁRON lévő szabvány nyílászárókat és kiegészítőket valós idejű bruttó árral és készlet-állapottal (van-e raktáron; darabszámot most nem közlünk). Lists current ready-stock items with retail prices and availability status (piece counts are currently not published).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:54:17.536Z",
+   "lastSeenAt": "2026-12-24T23:54:17.536Z",
+   "removedAt": null
+  },
+  {
+   "name": "request_quote",
+   "title": null,
+   "description": "ÉLES ajánlatkérés-beküldés KÉTLÉPCSŐS EMAIL-MEGERŐSÍTÉSSEL: egy VALÓDI ügyfél nevében küld felmérés-igényt. A beküldés után a rendszer 6 jegyű kódot küld az ügyfél EMAIL-címére; kérd el a kódot a felhasználótól, és hívd meg a confirm_quote eszközt — az igény CSAK ezután jut el a munkatársakhoz, akik a megadott telefonszámon visszahívják. EZ NEM TESZT/DEMO eszköz — SOHA ne adj meg példa-/helykitöltő adatot (pl. 'Teszt Elek', '555 1234', '123 4567', example.com); kitalált adatot a rendszer elutasít, megerősítő kód nélkül pedig a kérés elveszik. CSAK akkor hívd, ha a felhasználó KIFEJEZETTEN kérte, és a SAJÁT valódi nevét, telefonszámát ÉS email-címét adta meg. Two-step verified callback request — a 6-digit code is emailed to the customer; call confirm_quote with it, otherwise the request is discarded.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Az ügyfél VALÓDI, általa megadott neve (nem példa/helykitöltő). Kötelező."
+     },
+     "phone": {
+      "type": "string",
+      "description": "Az ügyfél VALÓDI telefonszáma visszahíváshoz (nem kitalált/sorozat/555-ös szám). Kötelező."
+     },
+     "email": {
+      "type": "string",
+      "description": "Az ügyfél VALÓDI e-mail címe — erre érkezik a 6 jegyű megerősítő kód. Kötelező."
+     },
+     "city": {
+      "type": "string",
+      "description": "Település (opcionális)"
+     },
+     "quantity": {
+      "type": "string",
+      "description": "Darabszám/mennyiség (opcionális)"
+     },
+     "message": {
+      "type": "string",
+      "description": "Méretek, igények, megjegyzés (opcionális)"
+     }
+    },
+    "required": [
+     "name",
+     "phone",
+     "email"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+   },
+   "firstSeenAt": "2026-12-24T23:54:17.536Z",
+   "lastSeenAt": "2026-12-24T23:54:17.536Z",
+   "removedAt": null
+  }
+ ]
+}

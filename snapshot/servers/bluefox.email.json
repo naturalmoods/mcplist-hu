@@ -1,0 +1,28 @@
+{
+ "host": "bluefox.email",
+ "docs": {
+  "url": "https://bluefox.email/docs/integrations/mcp-server",
+  "finalUrl": "https://bluefox.email/docs/integrations/mcp-server",
+  "httpStatus": 200,
+  "title": "MCP Server | bluefox.email documentation | BlueFox Email",
+  "description": "Connect an AI agent to your BlueFox Email projects with the remote or local MCP server. Manage campaigns, contacts, subscriber lists, and automations from Claude, ChatGPT, or Cursor.",
+  "lang": "en-US",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://mcp.bluefox.email/mcp",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:17.776Z",
+ "lastProbeAt": "2026-12-24T23:54:17.776Z",
+ "firstOkAt": "2026-12-24T23:54:17.776Z",
+ "lastOkAt": "2026-12-24T23:54:17.776Z",
+ "endpointOkAt": "2026-12-24T23:54:17.776Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

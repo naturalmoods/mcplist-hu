@@ -1,0 +1,28 @@
+{
+ "host": "logzi.com",
+ "docs": {
+  "url": "https://core.logzi.com/mcp",
+  "finalUrl": "https://core.logzi.com/mcp",
+  "httpStatus": 200,
+  "title": "Logzi MCP - AI integráció | Claude, ChatGPT, Gemini csatlakoztatása",
+  "description": "Csatlakoztasd kedvenc AI asszisztensed (Claude, ChatGPT, Gemini, Cursor) a Logzi ERP rendszeredhez MCP protokollon keresztül. Kérdezz magyarul a raktáradról, ajánlataidról, és pénzügyeidről.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": null,
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-25T07:43:28.652Z",
+ "lastProbeAt": "2026-12-25T07:43:28.652Z",
+ "firstOkAt": "2026-12-25T07:43:28.652Z",
+ "lastOkAt": "2026-12-25T07:43:28.652Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": null,
+ "tools": []
+}

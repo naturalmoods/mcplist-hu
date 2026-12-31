@@ -1,0 +1,28 @@
+{
+ "host": "minicrm.hu",
+ "docs": {
+  "url": "https://www.minicrm.hu/help/minicrm-mcp-szerver/",
+  "finalUrl": "https://www.minicrm.hu/help/minicrm-mcp-szerver/",
+  "httpStatus": 200,
+  "title": "MiniCRM MCP Szerver - MiniCRM dokumentáció",
+  "description": "A MiniCRM MCP Server lehetővé teszi, hogy olyan AI asszisztenseket, mint többek között a ChatGPT vagy a Claude közvetlenül összekapcsolj a",
+  "lang": "hu-HU",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://mcp.minicrm.io/mcp",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:21.498Z",
+ "lastProbeAt": "2026-12-24T23:54:21.498Z",
+ "firstOkAt": "2026-12-24T23:54:21.498Z",
+ "lastOkAt": "2026-12-24T23:54:21.498Z",
+ "endpointOkAt": "2026-12-24T23:54:21.498Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

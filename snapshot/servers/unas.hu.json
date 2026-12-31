@@ -1,0 +1,28 @@
+{
+ "host": "unas.hu",
+ "docs": {
+  "url": "https://unas.hu/tudastar/admin/aiadmin-mcp-szerver",
+  "finalUrl": "https://unas.hu/tudastar/admin/aiadmin-mcp-szerver",
+  "httpStatus": 200,
+  "title": "AiAdmin - MCP szerver - Webáruház segédlet - UNAS",
+  "description": "AiAdmin - MCP szerver",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": null,
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:21.942Z",
+ "lastProbeAt": "2026-12-24T23:54:21.942Z",
+ "firstOkAt": "2026-12-24T23:54:21.942Z",
+ "lastOkAt": "2026-12-24T23:54:21.942Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": null,
+ "tools": []
+}

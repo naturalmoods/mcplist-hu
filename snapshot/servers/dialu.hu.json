@@ -1,0 +1,28 @@
+{
+ "host": "dialu.hu",
+ "docs": {
+  "url": "https://dialu.hu/developers/mcp",
+  "finalUrl": "https://dialu.hu/developers/mcp",
+  "httpStatus": 200,
+  "title": "MCP server | Dialu.hu",
+  "description": "Remote MCP server for phone-number lookups in Claude, ChatGPT, Cursor and other MCP clients: no sign-in, read-only tools.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://dialu.hu/mcp",
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:17.295Z",
+ "lastProbeAt": "2026-12-24T23:54:17.295Z",
+ "firstOkAt": "2026-12-24T23:54:17.295Z",
+ "lastOkAt": "2026-12-24T23:54:17.295Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": "endpoint:robots-disallow:*",
+ "tools": []
+}

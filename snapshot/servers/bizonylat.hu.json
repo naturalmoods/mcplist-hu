@@ -1,0 +1,28 @@
+{
+ "host": "bizonylat.hu",
+ "docs": {
+  "url": "https://bizonylat.hu/ai-szamlazas",
+  "finalUrl": "https://bizonylat.hu/ai-szamlazas",
+  "httpStatus": 200,
+  "title": "AI számlázás ChatGPT-vel és Claude-dal (MCP)",
+  "description": "Kapcsolja össze a Bizonylatot a ChatGPT-vel vagy a Claude-dal: számlapiszkozat és díjbekérő AI-val, NAV-számla csak az Ön jóváhagyása után.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://api.bizonylat.hu/mcp",
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:17.511Z",
+ "lastProbeAt": "2026-12-24T23:54:17.511Z",
+ "firstOkAt": "2026-12-24T23:54:17.511Z",
+ "lastOkAt": "2026-12-24T23:54:17.511Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": "endpoint:robots-disallow:*",
+ "tools": []
+}

@@ -1,0 +1,1294 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "host": "ablakarajanlat.hu",
+      "docsUrl": "https://ablakarajanlat.hu/integraciok",
+      "endpointUrl": "https://ablakarajanlat.hu/api/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "ablakarajanlat.hu",
+      "description": "Egyedi méretű műanyag ablak becsült árát, a raktárkészletet és ajánlatot kérhetsz az asszisztenseden keresztül.",
+      "category": "Otthon és energia",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Mennyibe kerül egy 120×150 centis műanyag ablak?",
+        "tool": "get_price_estimate"
+      }
+    },
+    {
+      "host": "arvero.hu",
+      "docsUrl": "https://arvero.hu/api",
+      "endpointUrl": "https://arvero.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Arvero",
+      "description": "Magyar árverések között kereshetsz, megnézheted a részleteket, a lezárt tételeket és a statisztikákat. Regisztráció nem kell hozzá.",
+      "category": "Vásárlás és árverés",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Milyen árverések zárulnak ma?",
+        "tool": "list_closing_today"
+      }
+    },
+    {
+      "host": "billingo.hu",
+      "docsUrl": "https://www.billingo.hu/",
+      "endpointUrl": "https://mcp.billingo.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "Az mcp.billingo.hu cím él, de a szolgáltató saját oldalán nem találtunk róla leírást."
+    },
+    {
+      "host": "bizonylat.hu",
+      "docsUrl": "https://bizonylat.hu/ai-szamlazas",
+      "endpointUrl": "https://api.bizonylat.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Bizonylat",
+      "description": "Számlapiszkozatot és díjbekérőt kérhetsz a beszélgetésben. A NAV számla csak a jóváhagyásod után készül el.",
+      "category": "Számlázás és pénzügy",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "bluefox.email",
+      "docsUrl": "https://bluefox.email/docs/integrations/mcp-server",
+      "endpointUrl": "https://mcp.bluefox.email/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "A dokumentáció csak angolul érhető el, a magyar piaci relevanciát a mérés nem igazolja."
+    },
+    {
+      "host": "bookinda.hu",
+      "docsUrl": "https://bookinda.hu/blog/ai-kapcsolat-mcp-claude-chatgpt",
+      "endpointUrl": null,
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Bookinda",
+      "description": "A foglalási rendszered adatairól kérdezhetsz a Claude-ban vagy a ChatGPT-ben, és jogosultságtól függően műveleteket is indíthatsz.",
+      "category": "Időpontfoglalás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "cerano.hu",
+      "docsUrl": "https://www.cerano.hu/ai-asszisztens/",
+      "endpointUrl": "https://mcp.cerano.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Cerano",
+      "description": "Termékeket kereshetsz, összevetheted, mi mivel kompatibilis, és kérdezhetsz az üzletről. Bejelentkezés nem kell hozzá.",
+      "category": "Vásárlás és árverés",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Milyen zuhanykabin fér el egy 90×90 centis sarokban?",
+        "tool": "find_by_space"
+      }
+    },
+    {
+      "host": "clickncruise.hu",
+      "docsUrl": "https://clickncruise.hu/ai-assistants",
+      "endpointUrl": "https://clickncruise.com/api/v1.1/search/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "CLICKnCRUISE",
+      "description": "Hajóutakat kereshetsz úti cél, időpont és hajótársaság szerint, az utasok számára és életkorára számolt árral. Foglalni a szolgáltató oldalán tudsz.",
+      "category": "Közlekedés",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-27",
+      "stateNote": null,
+      "keywords": [
+        "hajóút",
+        "hajóutak",
+        "utazás",
+        "nyaralás",
+        "tenger",
+        "kabin"
+      ],
+      "example": {
+        "question": "Milyen hajóutak indulnak júniusban Barcelonából?",
+        "tool": "search_cruises"
+      }
+    },
+    {
+      "host": "cobra.hu",
+      "docsUrl": "https://cobra.hu/mcp-es-ai/",
+      "endpointUrl": null,
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "CobraConto.NET",
+      "description": "A vállalatirányítási rendszer adatait kérdezheted le AI asszisztensből, a saját jogosultságaid szerint.",
+      "category": "CRM és vállalatirányítás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "dialu.hu",
+      "docsUrl": "https://dialu.hu/developers/mcp",
+      "endpointUrl": "https://dialu.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Dialu",
+      "description": "Magyar telefonszámokra kérdezhetsz rá: kié lehet, és mit írtak róla mások.",
+      "category": "Keresés és tudakozó",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "none"
+    },
+    {
+      "host": "dontes.app",
+      "docsUrl": "https://dontes.app/en/for-ai-agents",
+      "endpointUrl": "https://dontes.app/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "dontes.app",
+      "description": "Magyar és európai bírósági döntések között kereshet az asszisztensed, forrásmegjelöléssel.",
+      "category": "Jog és közügyek",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "emporena.hu",
+      "docsUrl": "https://emporena.hu/mcp",
+      "endpointUrl": "https://app.emporena.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Emporena",
+      "description": "Emporena webáruházad rendeléseiről, készletéről és forgalmáról kérdezhetsz. Módosítani csak akkor tud az asszisztens, ha engeded.",
+      "category": "CRM és vállalatirányítás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-29",
+      "stateNote": null,
+      "keywords": [
+        "webshop",
+        "e-kereskedelem",
+        "kupon",
+        "bolt"
+      ],
+      "account": "required"
+    },
+    {
+      "host": "eszerzodes.hu",
+      "docsUrl": "https://eszerzodes.hu/mcp-automatizacio",
+      "endpointUrl": "https://api.eszerzodes.hu/mcp/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Eszerződés",
+      "description": "Szerződéseid kezelését bízhatod AI asszisztensre az Eszerződés fiókodon keresztül.",
+      "category": "Jog és közügyek",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null
+    },
+    {
+      "host": "eumoney.hu",
+      "docsUrl": "https://eumoney.hu/ai-integraciok",
+      "endpointUrl": "https://eumoney.hu/chatgpt/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "EU Money",
+      "description": "Uniós pályázati adatok között kereshet az asszisztensed, API kulcs nélkül.",
+      "category": "Jog és közügyek",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "none"
+    },
+    {
+      "host": "figyelo.mirepalyazzak.hu",
+      "docsUrl": "https://figyelo.mirepalyazzak.hu/ai-asszisztens",
+      "endpointUrl": "https://figyelo.mirepalyazzak.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Figyelő",
+      "description": "Magyar és uniós közbeszerzési hirdetményekről kérdezhetsz a saját szavaiddal.",
+      "category": "Jog és közügyek",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "gitjog.remenyfarm.hu",
+      "docsUrl": "https://gitjog.remenyfarm.hu/agenteknek",
+      "endpointUrl": "https://gitjog.remenyfarm.hu/api/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "GitJog",
+      "description": "Az asszisztensed a magyar törvények szövegében kereshet, és megmutatja, mi változott egy-egy módosításnál.",
+      "category": "Jog és közügyek",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "none"
+    },
+    {
+      "host": "habsziget.hu",
+      "docsUrl": "https://habsziget.hu/",
+      "endpointUrl": "https://habsziget.hu/presta_plus/ai_interface/mcp_public.php",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "A megadott oldal nem említi az MCP kapcsolatot, a szerver lekérdezését a robots.txt tiltja."
+    },
+    {
+      "host": "hellokontroll.hu",
+      "docsUrl": "https://hellokontroll.hu/jogkereso",
+      "endpointUrl": "https://jog.hellokontroll.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "HelloKontroll",
+      "description": "Könyvelőknek és adótanácsadóknak készült jogszabálykereső: az asszisztens a hatályos szöveget idézi.",
+      "category": "Jog és közügyek",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null
+    },
+    {
+      "host": "helloteam.hu",
+      "docsUrl": "https://helloteam.hu/hu/tudastar/mcp-crm-chatgpt-claude",
+      "endpointUrl": "https://helloteam.hu/api/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "HelloTeam CRM",
+      "description": "Az asszisztensed API kulccsal olvassa a CRM adatait, és ha a kulcs engedi, módosítja is őket.",
+      "category": "CRM és vállalatirányítás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "idopontok.hu",
+      "docsUrl": "https://idopontok.hu/ai-asszisztens",
+      "endpointUrl": "https://api.idopontok.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "idopontok.hu",
+      "description": "Az asszisztensed szolgáltatót keres, szabad időpontot néz és foglal. A vállalkozások a saját naptárukat is kezelhetik vele.",
+      "category": "Időpontfoglalás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Melyik fodrásznál van szabad időpont a héten?",
+        "tool": "get_availability"
+      }
+    },
+    {
+      "host": "idosotthonmerleg.hu",
+      "docsUrl": "https://idosotthonmerleg.hu/api/",
+      "endpointUrl": "https://api.idosotthonmerleg.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "IdősotthonMérleg",
+      "description": "Idősotthonokat és gondozóházakat kereshetsz és hasonlíthatsz össze, és érdeklődést is küldhetsz.",
+      "category": "Egészség és gondoskodás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Milyen idősotthonok vannak Győrben?",
+        "tool": "search_homes"
+      }
+    },
+    {
+      "host": "igetar.hu",
+      "docsUrl": "https://igetar.hu/mcp",
+      "endpointUrl": "https://igetar.hu/api/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "IgeTár",
+      "description": "A Károli Biblia és három református énekeskönyv szövegében kereshetsz, és napi igét vagy olvasási tervet is kérhetsz.",
+      "category": "Kultúra és hit",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Mi a mai napi ige?",
+        "tool": "get_daily_verse"
+      }
+    },
+    {
+      "host": "ipon.hu",
+      "docsUrl": "https://ipon.hu/hello-mcp",
+      "endpointUrl": "https://ipon.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "iPon",
+      "description": "Terméket kereshetsz a saját áraiddal, összehasonlíthatsz, kosarat állíthatsz össze és rendelhetsz is az iPon fiókoddal.",
+      "category": "Vásárlás és árverés",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null
+    },
+    {
+      "host": "itsusfood.com",
+      "docsUrl": "https://itsusfood.com/ai-asszisztens/",
+      "endpointUrl": "https://itsusfood.com/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "it’s us",
+      "description": "Gluténmentes recepteket kereshetsz allergén, elkészítési idő vagy az otthon lévő hozzávalók szerint, bevásárlólistát kérhetsz, és megnézheted, mi van a gyártó termékeiben és hol kaphatók.",
+      "category": "Vásárlás és árverés",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-28",
+      "stateNote": null,
+      "keywords": [
+        "gluténmentes",
+        "recept",
+        "receptek",
+        "lisztérzékeny",
+        "cöliákia",
+        "főzés",
+        "sütés",
+        "liszt",
+        "allergia"
+      ],
+      "example": {
+        "question": "Van itthon tojás, tej és kakaó. Milyen gluténmentes sütit süthetek?",
+        "tool": "recipes_from_ingredients"
+      }
+    },
+    {
+      "host": "jogidb.hu",
+      "docsUrl": "https://jogidb.hu/",
+      "endpointUrl": "https://mcp.jogidb.hu",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "JogiDB",
+      "description": "Hatályos magyar jogszabályokban, bírósági határozatokban és hatósági döntésekben kereshet az asszisztensed, ellenőrizhető hivatkozásokkal.",
+      "category": "Jog és közügyek",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-29",
+      "stateNote": null,
+      "keywords": [
+        "törvény",
+        "rendelet",
+        "ítélet",
+        "jogtár",
+        "Kúria",
+        "Alkotmánybíróság",
+        "NAIH",
+        "GVH"
+      ]
+    },
+    {
+      "host": "jogsimerleg.hu",
+      "docsUrl": "https://jogsimerleg.hu/api/",
+      "endpointUrl": "https://api.jogsimerleg.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "JogsiMérleg",
+      "description": "Autósiskolákat kereshetsz és hasonlíthatsz össze a hivatalos vizsgaadatok alapján.",
+      "category": "Oktatás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Melyik szegedi autósiskolának a legjobbak a vizsgaeredményei?",
+        "tool": "search_schools"
+      }
+    },
+    {
+      "host": "kifli.hu",
+      "docsUrl": "https://www.kifli.hu/mcp-docs",
+      "endpointUrl": "https://mcp.kifli.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Kifli",
+      "description": "Élelmiszert és recepteket kereshetsz, a kosaradat, a bevásárlólistáidat és a rendeléseidet kezelheted a kedvenc asszisztenseddel.",
+      "category": "Vásárlás és árverés",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null
+    },
+    {
+      "host": "kzf.hu",
+      "docsUrl": "https://kzf.hu/mcp/",
+      "endpointUrl": "https://mcp.kzf.hu",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": true,
+      "displayName": "Közlönyfigyelő",
+      "description": "A Magyar Közlöny változásainak közérthető kivonatai között kereshet az asszisztensed, címke, dátum vagy hatálybalépés szerint.",
+      "category": "Jog és közügyek",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Mi jelent meg a legfrissebb Magyar Közlönyben?",
+        "tool": "latest_issues"
+      }
+    },
+    {
+      "host": "latido.wedding",
+      "docsUrl": "https://latido.wedding/ai",
+      "endpointUrl": "https://latido.wedding/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Latido",
+      "description": "Magyar esküvői helyszínek és szolgáltatók között kereshet az asszisztensed, szabad dátumot nézhet és költséget becsülhet, regisztráció nélkül.",
+      "category": "Keresés és tudakozó",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Mennyibe kerül egy esküvő 80 vendéggel?",
+        "tool": "estimate_budget"
+      }
+    },
+    {
+      "host": "licitgarazs.hu",
+      "docsUrl": "https://licitgarazs.hu/api",
+      "endpointUrl": "https://licitgarazs.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "A webhely a mérések alatt nem válaszolt."
+    },
+    {
+      "host": "linkster.hu",
+      "docsUrl": "https://www.linkster.hu/ai",
+      "endpointUrl": null,
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "A megadott oldal említi az MCP kapcsolatot, de csatlakozási útmutatót nem találtunk."
+    },
+    {
+      "host": "logzi.com",
+      "docsUrl": "https://core.logzi.com/mcp",
+      "endpointUrl": null,
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Logzi",
+      "description": "Partnerekről, számlákról, rendelésekről és készletről kérdezheted az asszisztensedet a Logzi ERP adatai alapján, írási joggal rögzíthetsz is.",
+      "category": "CRM és vállalatirányítás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "megbizhatoszakik.hu",
+      "docsUrl": "https://megbizhatoszakik.hu/api/",
+      "endpointUrl": "https://megbizhatoszakik.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Megbízható Szakik",
+      "description": "Ellenőrzött szakembereket ajánl magyar településeken, és azt is elmondja, hogyan készül a lista.",
+      "category": "Keresés és tudakozó",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Milyen szakmákban tudsz megbízható szakembert ajánlani?",
+        "tool": "lefedettseg"
+      }
+    },
+    {
+      "host": "minicrm.hu",
+      "docsUrl": "https://www.minicrm.hu/help/minicrm-mcp-szerver/",
+      "endpointUrl": "https://mcp.minicrm.io/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "MiniCRM",
+      "description": "A ChatGPT vagy a Claude a saját jogosultságaid szerint éri el a MiniCRM fiókod adatait.",
+      "category": "CRM és vállalatirányítás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null
+    },
+    {
+      "host": "mostszabad.hu",
+      "docsUrl": "https://mostszabad.hu/ai",
+      "endpointUrl": "https://mostszabad.hu/api/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Mostszabad",
+      "description": "Összekötheted a fiókodat a Claude-dal vagy más asszisztenssel, és te döntöd el, mit láthat és mit módosíthat.",
+      "category": "Időpontfoglalás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null
+    },
+    {
+      "host": "mtxszamla.hu",
+      "docsUrl": "https://mtxszamla.hu/ai-szamlazas-mcp",
+      "endpointUrl": "https://mtxszamla.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "MTX Számla",
+      "description": "Az asszisztensed partnert keres és számlapiszkozatot készít, a kiállítást te hagyod jóvá.",
+      "category": "Számlázás és pénzügy",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null
+    },
+    {
+      "host": "myio.hu",
+      "docsUrl": "https://myio.hu/hu/utmutatok/mcp",
+      "endpointUrl": "https://mcp.myio.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "myIO",
+      "description": "Okosotthonodat kérdezheted és vezérelheted AI asszisztensből, a myIO felhőn át vagy a saját gépedről.",
+      "category": "Otthon és energia",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null
+    },
+    {
+      "host": "naptarai.hu",
+      "docsUrl": "https://naptarai.hu/mcp",
+      "endpointUrl": "https://mcp.naptarai.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "A szolgáltató oldalán nem találtunk leírást az MCP kapcsolatról."
+    },
+    {
+      "host": "nexthub.hu",
+      "docsUrl": "https://nexthub.hu/tudastar/hosting-ai-ugynokkel-mcp-claude-code-cursor",
+      "endpointUrl": null,
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "NextHub",
+      "description": "A tárhelyedet kezelheted a Claude Code-ból vagy a Cursorból, és te szabod meg, mihez férhet hozzá az AI ügynök.",
+      "category": "Informatika",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "optimonk.com",
+      "docsUrl": "https://support.optimonk.com/hu/articles/api-keys-and-the-mcp-endpoint",
+      "endpointUrl": "https://agentic.optimonk.com/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "OptiMonk",
+      "description": "API kulccsal kötheted be az OptiMonk fiókodat az asszisztensedbe. A súgó leírja, mire képesek az eszközei, és hol vannak a korlátai.",
+      "category": "Marketing",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null
+    },
+    {
+      "host": "polc-kiarusitas.hu",
+      "docsUrl": "https://www.polc-kiarusitas.hu/",
+      "endpointUrl": "https://mcp.polc-kiarusitas.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "A szerver él, de a megadott oldal látható szövege nem említi az MCP kapcsolatot, ezért a hivatalossága nem igazolt."
+    },
+    {
+      "host": "posty.hu",
+      "docsUrl": "https://posty.hu/en/docs/mcp",
+      "endpointUrl": "https://api.posty.hu/mcp-oauth",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "A dokumentációs oldal angol nyelvű, a magyar piaci relevanciát a mérés nem igazolja."
+    },
+    {
+      "host": "promnet.hu",
+      "docsUrl": "https://promnet.hu/ai",
+      "endpointUrl": "https://promnet.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "PromNET",
+      "description": "Áfát, bért, egyéni vállalkozói adót és késedelmi kamatot számol, és honlapok jogi megfelelését is ellenőrzi.",
+      "category": "Számlázás és pénzügy",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Mennyi a nettója egy bruttó 600 ezer forintos bérnek?",
+        "tool": "ber_szamitas"
+      }
+    },
+    {
+      "host": "pyn.hu",
+      "docsUrl": "https://pyn.hu/tudastar/asszisztens/mcp-bekapcsolasa",
+      "endpointUrl": "https://api.topyn.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Pyn",
+      "description": "A munkaterület tulajdonosa engedélyezi a kapcsolatot, utána mindenki a saját fiókjával kötheti be a Claude-ot vagy más asszisztenst.",
+      "category": "CRM és vállalatirányítás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null
+    },
+    {
+      "host": "rozsdaskuka.com",
+      "docsUrl": "https://rozsdaskuka.com",
+      "endpointUrl": "https://rozsdaskuka.com/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "A szerver él, de a megadott oldal látható szövege nem említi az MCP kapcsolatot, ezért a hivatalossága nem igazolt."
+    },
+    {
+      "host": "salesautopilot.hu",
+      "docsUrl": "https://www.salesautopilot.hu/funkciok/mcp-ai-asszisztens-integracio",
+      "endpointUrl": null,
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "SalesAutopilot",
+      "description": "Kampánystatisztikát kérhetsz, e-mailt hozhatsz létre, listákat és automatizálásokat kezelhetsz beszélgetésben.",
+      "category": "Marketing",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "sanonavi.hu",
+      "docsUrl": "https://sanonavi.hu/ai-asszisztenseknek",
+      "endpointUrl": "https://mcp.sanonavi.com/public",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "SanoNavi",
+      "description": "Egészségügyi szolgáltatót, gyógyszertárat és ügyeletet kereshetsz, árakat és szabad időpontokat nézhetsz meg.",
+      "category": "Egészség és gondoskodás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "keywords": [
+        "patika",
+        "ügyeletes patika",
+        "orvos",
+        "gyógyszer"
+      ],
+      "example": {
+        "question": "Melyik patika van most ügyeletben Pécsen?",
+        "tool": "find_on_call"
+      }
+    },
+    {
+      "host": "shoptet.hu",
+      "docsUrl": "https://alkalmazasok.shoptet.hu/mcp-core",
+      "endpointUrl": null,
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Shoptet",
+      "description": "Shoptet webáruházad rendeléseiről, készletéről és vásárlóiról kérdezhetsz, kérésedre az asszisztens a termékeket is módosítja.",
+      "category": "CRM és vállalatirányítás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "siteenergy.hu",
+      "docsUrl": "https://siteenergy.hu/hu/ai-integracio.html",
+      "endpointUrl": "https://mcp.siteenergy.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "SiteEnergy",
+      "description": "A saját energetikai adataidat elemezheted beszélgetésben, és riporttervezetet kérhetsz belőlük.",
+      "category": "Otthon és energia",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null
+    },
+    {
+      "host": "sulimerleg.hu",
+      "docsUrl": "https://sulimerleg.hu/api/",
+      "endpointUrl": "https://api.sulimerleg.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "SuliMérleg",
+      "description": "Középiskolákat kereshetsz és vethetsz össze az érettségi eredményeik alapján.",
+      "category": "Oktatás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Melyik debreceni középiskolában a legjobbak az érettségi eredmények?",
+        "tool": "search_schools"
+      }
+    },
+    {
+      "host": "szentiras.eu",
+      "docsUrl": "https://szentiras.eu/api",
+      "endpointUrl": null,
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Szentírás",
+      "description": "Az asszisztensed a bibliafordítások pontos szövegéből idéz, nem emlékezetből. Az ingyenes API kulcs kell hozzá.",
+      "category": "Kultúra és hit",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "szulnijo.hu",
+      "docsUrl": "https://szulnijo.hu/mcp/",
+      "endpointUrl": "https://szulnijo.hu/wp-json/szulnijo-mcp/v1/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Szülni Jó",
+      "description": "A rendelő szolgáltatásait és szabad időpontjait kérdezheted le, bejelentkezés nélkül.",
+      "category": "Egészség és gondoskodás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "example": {
+        "question": "Milyen szolgáltatásokra foglalhatok időpontot a Szülni Jónál?",
+        "tool": "list_booking_services"
+      }
+    },
+    {
+      "host": "tacito.hu",
+      "docsUrl": "https://tacito.hu/mcp-szerver",
+      "endpointUrl": "https://tacito.hu/api/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "TACITo",
+      "description": "Az asszisztensed számlákat kereshet és piszkozatot készíthet a TACITo fiókodban, a számlát alapesetben te állítod ki.",
+      "category": "Számlázás és pénzügy",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "traintrack.hu",
+      "docsUrl": "https://traintrack.hu/info",
+      "endpointUrl": "https://traintrack.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "TrainTrack",
+      "description": "Magyar vonatok helyzetét, késését és a hálózat statisztikáit kérdezheted le élőben.",
+      "category": "Közlekedés",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "keywords": [
+        "vonatkésés",
+        "késik a vonat"
+      ],
+      "example": {
+        "question": "Melyik vonat késik most a legtöbbet?",
+        "tool": "get_most_delayed_trains"
+      }
+    },
+    {
+      "host": "unas.hu",
+      "docsUrl": "https://unas.hu/tudastar/admin/aiadmin-mcp-szerver",
+      "endpointUrl": null,
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "UNAS",
+      "description": "Webáruházad adatait kérdezheted le az asszisztensedtől, és termékeket, kategóriákat is felvihetsz vagy módosíthatsz vele.",
+      "category": "CRM és vállalatirányítás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    },
+    {
+      "host": "xfish.hu",
+      "docsUrl": "https://www.xfish.hu/",
+      "endpointUrl": "https://www.xfish.hu/app/mcpapi.php",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "A szerver él, de a megadott oldal látható szövege nem említi az MCP kapcsolatot, ezért a hivatalossága nem igazolt."
+    },
+    {
+      "host": "zeroszamla.hu",
+      "docsUrl": "https://zeroszamla.hu/mcp/",
+      "endpointUrl": "https://mcp.zeroszamla.hu",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Zéró Számla",
+      "description": "Számlázhatsz a Claude-ból, a ChatGPT-ből vagy más asszisztensből, a bekötés ingyenes.",
+      "category": "Számlázás és pénzügy",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null
+    },
+    {
+      "host": "zircon.hu",
+      "docsUrl": "https://zircon.hu/termekek/zircon-crm/mcp-szerver",
+      "endpointUrl": null,
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": "Zircon CRM",
+      "description": "Szolgáltató cégek CRM rendszere: az asszisztens a munkatárs jogosultságaival dolgozik az élő adatokkal, és minden hívás naplózva van.",
+      "category": "CRM és vállalatirányítás",
+      "huRelevance": {
+        "basis": "A szolgáltató saját csatlakozási oldala magyar nyelvet deklarál.",
+        "evidence": [
+          "lang:hu"
+        ]
+      },
+      "state": "published",
+      "publishedAt": "2026-12-25",
+      "stateNote": null,
+      "account": "required"
+    }
+  ]
+}

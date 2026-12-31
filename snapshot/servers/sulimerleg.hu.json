@@ -1,0 +1,134 @@
+{
+ "host": "sulimerleg.hu",
+ "docs": {
+  "url": "https://sulimerleg.hu/api/",
+  "finalUrl": "https://sulimerleg.hu/api/",
+  "httpStatus": 200,
+  "title": "Nyílt adatok és API AI-ügynököknek | SuliMérleg",
+  "description": "Ingyenes, nyílt JSON adatok a magyar középiskolák érettségi eredményeiről, fejlesztőknek és AI-asszisztenseknek.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://api.sulimerleg.hu/mcp",
+ "transport": "streamable-http",
+ "auth": "none",
+ "level": "protocol-verified",
+ "serverInfo": {
+  "name": "SuliMérleg",
+  "title": null,
+  "version": "1.0.0"
+ },
+ "protocolVersion": "2025-06-18",
+ "toolCount": 4,
+ "firstSeenAt": "2026-12-24T23:54:22.503Z",
+ "lastProbeAt": "2026-12-24T23:54:22.503Z",
+ "firstOkAt": "2026-12-24T23:54:22.503Z",
+ "lastOkAt": "2026-12-24T23:54:22.503Z",
+ "endpointOkAt": "2026-12-24T23:54:22.503Z",
+ "missStreak": 0,
+ "httpStatus": 200,
+ "lastError": null,
+ "tools": [
+  {
+   "name": "compare_schools",
+   "title": null,
+   "description": "Side-by-side comparison of 2–5 secondary schools by id.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "ids"
+    ],
+    "properties": {
+     "ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 2,
+      "maxItems": 5
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:22.503Z",
+   "lastSeenAt": "2026-12-24T23:54:22.503Z",
+   "removedAt": null
+  },
+  {
+   "name": "get_school",
+   "title": null,
+   "description": "Full official data for one secondary school by its id (OM azonosító, optionally -site): yearly érettségi results, admissions (first-choice applicants per place), national competency assessment scores vs national and same-type averages.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:22.503Z",
+   "lastSeenAt": "2026-12-24T23:54:22.503Z",
+   "removedAt": null
+  },
+  {
+   "name": "list_cities",
+   "title": null,
+   "description": "Hungarian towns with secondary schools and school counts.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "min_count": {
+      "type": "integer",
+      "default": 3
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:22.503Z",
+   "lastSeenAt": "2026-12-24T23:54:22.503Z",
+   "removedAt": null
+  },
+  {
+   "name": "search_schools",
+   "title": null,
+   "description": "Search Hungarian secondary schools (gimnázium, technikum, szakképző) ranked by the share of students passing an advanced-level érettségi exam (official KIR data, last 3 years). Filter by city, county, school type, minimum advanced-level share or name.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "city": {
+      "type": "string"
+     },
+     "county": {
+      "type": "string",
+      "description": "Vármegye, e.g. \"Hajdú-Bihar\""
+     },
+     "type": {
+      "type": "string",
+      "description": "gimnazium, technikum or szakkepzo"
+     },
+     "min_advanced_pct": {
+      "type": "number",
+      "description": "Minimum share of students with a successful advanced-level (emelt szintű) exam, %"
+     },
+     "query": {
+      "type": "string",
+      "description": "Name or street contains"
+     },
+     "limit": {
+      "type": "integer",
+      "default": 10,
+      "maximum": 50
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-24T23:54:22.503Z",
+   "lastSeenAt": "2026-12-24T23:54:22.503Z",
+   "removedAt": null
+  }
+ ]
+}

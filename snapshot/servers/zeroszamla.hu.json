@@ -1,0 +1,28 @@
+{
+ "host": "zeroszamla.hu",
+ "docs": {
+  "url": "https://zeroszamla.hu/mcp/",
+  "finalUrl": "https://zeroszamla.hu/mcp/",
+  "httpStatus": 200,
+  "title": "Bekötés: Claude, ChatGPT és más MCP-kliensek | Zéró Számla",
+  "description": "A Zéró Számla bekötése ingyen a Claude-ba, a ChatGPT-be, a Mistral Vibe-ba, a Grokba, a Make-be, a Zapierbe vagy az n8n-be.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://mcp.zeroszamla.hu",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:23.167Z",
+ "lastProbeAt": "2026-12-24T23:54:23.167Z",
+ "firstOkAt": "2026-12-24T23:54:23.167Z",
+ "lastOkAt": "2026-12-24T23:54:23.167Z",
+ "endpointOkAt": "2026-12-24T23:54:23.167Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

@@ -1,0 +1,275 @@
+{
+ "host": "kzf.hu",
+ "docs": {
+  "url": "https://kzf.hu/mcp/",
+  "finalUrl": "https://kzf.hu/mcp/",
+  "httpStatus": 200,
+  "title": "MCP-szerver | Közlönyfigyelő",
+  "description": "A Közlönyfigyelő nyilvános MCP-szerverének csatlakoztatása Claude-hoz és más MCP-kliensekhez, eszközök, paraméterek és korlátok.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://mcp.kzf.hu",
+ "transport": "streamable-http",
+ "auth": "none",
+ "level": "protocol-verified",
+ "serverInfo": {
+  "name": "kzf-mcp",
+  "title": null,
+  "version": "1.2.0"
+ },
+ "protocolVersion": "2025-11-25",
+ "toolCount": 6,
+ "firstSeenAt": "2026-12-24T23:59:57.326Z",
+ "lastProbeAt": "2026-12-24T23:59:57.326Z",
+ "firstOkAt": "2026-12-24T23:59:57.326Z",
+ "lastOkAt": "2026-12-24T23:59:57.326Z",
+ "endpointOkAt": "2026-12-24T23:59:57.326Z",
+ "missStreak": 0,
+ "httpStatus": 200,
+ "lastError": null,
+ "tools": [
+  {
+   "name": "get_issue",
+   "title": null,
+   "description": "Egy Magyar Közlöny-szám teljes AI-generált kivonata év és sorszám alapján. A titleOnlySummary=true azt jelzi, hogy az összefoglaló kizárólag a tétel címéből készült. A Közlönyfigyelő indulásától elérhető AI-generált kivonatok; a hivatalos Magyar Közlöny szövege az irányadó. A kkvRelevance 1–5 skálán jelzi a KKV-hatás közvetlenségét és az érintett vállalkozói kör nagyságát: 1 = nincs látható KKV-hatás, 5 = közvetlen, ágazatokon átívelő KKV-hatás.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "year": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 9999,
+      "description": "A közlönyszám négyjegyű éve egész számként."
+     },
+     "serial": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "A közlönyszám pozitív egész sorszáma."
+     }
+    },
+    "required": [
+     "year",
+     "serial"
+    ]
+   },
+   "annotations": {
+    "title": "Közlönyszám lekérése",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:59:57.326Z",
+   "lastSeenAt": "2026-12-24T23:59:57.326Z",
+   "removedAt": null
+  },
+  {
+   "name": "issues_by_date",
+   "title": null,
+   "description": "Az adott napon megjelent Magyar Közlöny-számok tételeinek lapozható, tételszintű AI-generált kivonatai; a limit tételeket számol, nem lapszámokat. A titleOnlySummary=true azt jelzi, hogy az összefoglaló kizárólag a tétel címéből készült. A Közlönyfigyelő indulásától elérhető AI-generált kivonatok; a hivatalos Magyar Közlöny szövege az irányadó. A kkvRelevance 1–5 skálán jelzi a KKV-hatás közvetlenségét és az érintett vállalkozói kör nagyságát: 1 = nincs látható KKV-hatás, 5 = közvetlen, ágazatokon átívelő KKV-hatás.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Megjelenési dátum ÉÉÉÉ-HH-NN alakban, valós naptári dátumként."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 20,
+      "description": "Az oldal tételszáma; 1 és 50 közötti egész szám, alapértéke 20."
+     },
+     "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "A kihagyandó tételek száma; nem negatív egész szám, alapértéke 0."
+     }
+    },
+    "required": [
+     "date"
+    ]
+   },
+   "annotations": {
+    "title": "Közlönyszámok dátum szerint",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:59:57.326Z",
+   "lastSeenAt": "2026-12-24T23:59:57.326Z",
+   "removedAt": null
+  },
+  {
+   "name": "latest_issues",
+   "title": null,
+   "description": "A legfrissebb Magyar Közlöny-számok tételeinek lapozható, tételszintű AI-generált kivonatai. Az issues a lefedett lapszámok számát (1–20), a limit az egy oldalon visszaadott tételek számát (1–50) szabályozza. A titleOnlySummary=true azt jelzi, hogy az összefoglaló kizárólag a tétel címéből készült. A Közlönyfigyelő indulásától elérhető AI-generált kivonatok; a hivatalos Magyar Közlöny szövege az irányadó. A kkvRelevance 1–5 skálán jelzi a KKV-hatás közvetlenségét és az érintett vállalkozói kör nagyságát: 1 = nincs látható KKV-hatás, 5 = közvetlen, ágazatokon átívelő KKV-hatás.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "issues": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 3,
+      "description": "A lefedett legfrissebb lapszámok száma; 1 és 20 közötti egész szám, alapértéke 3."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 20,
+      "description": "Az oldal tételszáma; 1 és 50 közötti egész szám, alapértéke 20."
+     },
+     "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "A kihagyandó tételek száma; nem negatív egész szám, alapértéke 0."
+     }
+    }
+   },
+   "annotations": {
+    "title": "Legfrissebb közlönyszámok",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:59:57.326Z",
+   "lastSeenAt": "2026-12-24T23:59:57.326Z",
+   "removedAt": null
+  },
+  {
+   "name": "list_tags",
+   "title": null,
+   "description": "A Közlönyfigyelő indulásától tárolt kivonatok tételeiben ténylegesen előforduló megjelenített címkék, slugokkal és tételszámokkal. A slug kisbetűs, ékezet nélküli, kötőjeles alak.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+   },
+   "annotations": {
+    "title": "Használt címkék listája",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:59:57.326Z",
+   "lastSeenAt": "2026-12-24T23:59:57.326Z",
+   "removedAt": null
+  },
+  {
+   "name": "search",
+   "title": null,
+   "description": "Kis- és nagybetűtől független, Unicode-alapú szókezdeti keresés a tételek címében, rövid összefoglalójában és megjelenített címkéiben. A tag szűrő a list_tags által adott megjelenített címkét vagy slugot fogadja el. A limit az egy oldalon visszaadott tételek száma. A titleOnlySummary=true azt jelzi, hogy az összefoglaló kizárólag a tétel címéből készült. A Közlönyfigyelő indulásától elérhető AI-generált kivonatok; a hivatalos Magyar Közlöny szövege az irányadó. A kkvRelevance 1–5 skálán jelzi a KKV-hatás közvetlenségét és az érintett vállalkozói kör nagyságát: 1 = nincs látható KKV-hatás, 5 = közvetlen, ágazatokon átívelő KKV-hatás.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "query": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "1–200 karakteres keresőkifejezés; a mezők szavainak kezdetén illeszkedik."
+     },
+     "tag": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Opcionális megjelenített címke vagy annak kisbetűs, ékezet nélküli, kötőjeles slugja."
+     },
+     "from": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Kezdődátum ÉÉÉÉ-HH-NN alakban, beleértve ezt a napot."
+     },
+     "to": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Záródátum ÉÉÉÉ-HH-NN alakban, beleértve ezt a napot."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 20,
+      "description": "Az oldal tételszáma; 1 és 50 közötti egész szám, alapértéke 20."
+     },
+     "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "A kihagyandó tételek száma; nem negatív egész szám, alapértéke 0."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "annotations": {
+    "title": "Keresés a kivonatokban",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:59:57.326Z",
+   "lastSeenAt": "2026-12-24T23:59:57.326Z",
+   "removedAt": null
+  },
+  {
+   "name": "upcoming_effective",
+   "title": null,
+   "description": "A következő napokban hatályba lépő tételek lapozható, tételszintű AI-generált kivonatai; a limit az egy oldalon visszaadott tételek száma. A titleOnlySummary=true azt jelzi, hogy az összefoglaló kizárólag a tétel címéből készült. A Közlönyfigyelő indulásától elérhető AI-generált kivonatok; a hivatalos Magyar Közlöny szövege az irányadó. A kkvRelevance 1–5 skálán jelzi a KKV-hatás közvetlenségét és az érintett vállalkozói kör nagyságát: 1 = nincs látható KKV-hatás, 5 = közvetlen, ágazatokon átívelő KKV-hatás.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 90,
+      "default": 14,
+      "description": "Az előretekintés napjainak száma; 1 és 90 közötti egész szám, alapértéke 14."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 20,
+      "description": "Az oldal tételszáma; 1 és 50 közötti egész szám, alapértéke 20."
+     },
+     "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "A kihagyandó tételek száma; nem negatív egész szám, alapértéke 0."
+     }
+    }
+   },
+   "annotations": {
+    "title": "Közelgő hatálybalépések",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "firstSeenAt": "2026-12-24T23:59:57.326Z",
+   "lastSeenAt": "2026-12-24T23:59:57.326Z",
+   "removedAt": null
+  }
+ ]
+}

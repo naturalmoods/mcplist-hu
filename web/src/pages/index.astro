@@ -1,0 +1,303 @@
+---
+import Base from '../layouts/Base.astro';
+import { existsSync } from 'node:fs';
+import { accountNeed, listed, nameTransition, newestHosts, shownExample, topics, type Topic } from '../lib/catalog';
+import { websiteLd } from '../lib/jsonld';
+import { CONVERSATIONS } from '../data/conversations';
+
+const items = listed();
+const sections = topics(items);
+const newest = newestHosts(items.map((i) => i.entry));
+const topicOf = new Map(sections.flatMap((t) => t.items.map((i) => [i, t] as const)));
+// Logó nélkül a téma ikonja látszik.
+const logo = (host: string) => (existsSync(`public/site-icons/${host}.png`) ? `/site-icons/${host}.png` : null);
+// A beszélgetések állandó szövegek: mindegyik csak akkor látszik, ha a tétele publikált.
+const talks = CONVERSATIONS.flatMap((c) => {
+  const item = items.find((i) => i.entry.host === c.host);
+  return item ? [{ ...c, item }] : [];
+});
+
+const TOPIC_ICON: Record<Topic['name'], string> = {
+  'Számlázás és pénzügy': 'receipt',
+  'CRM és vállalatirányítás': 'briefcase',
+  'Vásárlás és árverés': 'shopping-cart-simple',
+  'Marketing': 'megaphone',
+  'Időpontfoglalás': 'calendar-check',
+  'Jog és közügyek': 'scales',
+  'Egészség és gondoskodás': 'heartbeat',
+  'Oktatás': 'graduation-cap',
+  'Közlekedés': 'train',
+  'Otthon és energia': 'house-line',
+  'Kultúra és hit': 'book-open-text',
+  'Informatika': 'hard-drives',
+  'Keresés és tudakozó': 'compass',
+  'Egyéb': 'dots-three-circle',
+};
+// Elöl az, amit fiók nélkül is ki lehet próbálni, azon belül ábécérendben.
+const ordered = [...items].sort((a, b) => Number(accountNeed(b) === 'none') - Number(accountNeed(a) === 'none'));
+const ACCOUNT = { none: { label: 'Regisztráció nélkül', icon: 'lock-open' }, required: { label: 'Csak regisztrációval', icon: 'user-circle' } };
+// Phosphor ikonok (MIT, public/phosphor-license.txt). Csak a lapon használtak kerülnek be, egyszer.
+const files = import.meta.glob<string>('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const used = [...new Set([...items.filter((i) => !logo(i.entry.host)).map((i) => TOPIC_ICON[topicOf.get(i)!.name]), 'lock-open', 'user-circle', 'magnifying-glass', 'tag', 'caret-down'])];
+const sprite = used.map((n) => files[`../icons/${n}.svg`]!.replace(/<svg[^>]*>/, `<symbol id="i-${n}" viewBox="0 0 256 256">`).replace('</svg>', '</symbol>')).join('');
+const jsonLd = websiteLd('mcplist.hu', new URL('/', Astro.site).href);
+---
+<Base title="mcplist.hu" description="Magyar szolgáltatások, amelyeket közvetlenül összeköthetsz a Claude-dal, a ChatGPT-vel vagy más AI asszisztenssel. Csak hivatalos MCP szerverek, rendszeres méréssel.">
+  <script slot="head" type="application/ld+json" is:inline set:html={jsonLd} />
+  <div hidden set:html={`<!-- Phosphor Icons, MIT: /phosphor-license.txt --><svg>${sprite}</svg>`} />
+  <!-- A szűrő eleve látszik, hogy ne tolja lejjebb a listát; JavaScript nélkül ez rejti el. -->
+  <noscript><style is:inline>.filters, .sort, .themes { display: none !important; }</style></noscript>
+  <div class="band">
+    <section class="intro">
+      <h1>Magyar szolgáltatások, amelyekkel az AI asszisztensed is dolgozhat</h1>
+      <p>Kösd össze a <span class="whitespace-nowrap">Claude-ot</span>, a <span class="whitespace-nowrap">ChatGPT-t</span> vagy más asszisztenst azzal, amit már használsz. Itt csak olyan MCP szerver szerepel, amelyet maga a szolgáltató ad ki.</p>
+    </section>
+    {items.length > 0 && (
+      <form class="filters" id="szurok" role="search">
+        <div class="bar">
+          <label class="field search"><svg class="ico" aria-hidden="true"><use href="#i-magnifying-glass" /></svg><span class="sr">Mit bíznál rá?</span><input type="search" name="q" autocomplete="off" placeholder="Mit bíznál rá?" /></label>
+          <label class="field"><svg class="ico" aria-hidden="true"><use href="#i-tag" /></svg><span class="sr">Téma</span>
+            <select name="tema">
+              <button><selectedcontent></selectedcontent></button>
+              <option value="">Minden téma</option>
+              {sections.map((t) => <option value={t.id}>{t.name}</option>)}
+            </select><svg class="ico" aria-hidden="true"><use href="#i-caret-down" /></svg>
+          </label>
+          <label class="free"><input type="checkbox" name="fiok" value="nelkul" /><svg class="ico" aria-hidden="true"><use href="#i-lock-open" /></svg>Regisztráció nélkül</label>
+          <button class="go" type="submit">Keresés</button>
+        </div>
+        <div class="examples" role="group" aria-label="Példák keresésre">
+          <span>Például:</span>
+          <button type="button" data-example="számlázás">számlázás</button>
+          <button type="button" data-example="vonatkésés">vonatkésés</button>
+          <button type="button" data-example="ügyeletes patika">ügyeletes patika</button>
+        </div>
+      </form>
+    )}
+    <section class="add">
+      <div class="ask">
+        <h2>Hiányzik egy szolgáltatás?</h2>
+        <p>Küldd be az oldal MCP leírásának címét, és megnézzük.</p>
+      </div>
+      <form method="post" action="/bekuldes">
+        <label for="oldal" class="sr">Az MCP leírás címe</label>
+        <input id="oldal" name="oldal" type="text" inputmode="url" autocomplete="off" placeholder="pelda.hu/mcp" required maxlength="300" spellcheck="false" autocapitalize="off" />
+        <div class="trap" aria-hidden="true"><label>Ezt hagyd üresen <input name="hp_uzenet" type="text" tabindex="-1" autocomplete="new-password" /></label></div>
+        <button type="submit" class="go">Beküldöm</button>
+      </form>
+    </section>
+  </div>
+  <div class="columns">
+    {items.length === 0 ? <p class="empty">A katalógus még üres. Az első szolgáltatások a következő mérés után jelennek meg.</p> : (
+      <section class="catalog" aria-label="Katalógus">
+        <div class="list-head" role="group" aria-label="Találatok" tabindex="-1">
+          <p class="count" role="status"><span data-count>{items.length}</span> szolgáltatás</p>
+          <label class="sort">Sorrend
+            <select name="rend" form="szurok">
+              <option value="">Regisztráció nélkül</option>
+              <option value="nev">Név szerint</option>
+            </select>
+          </label>
+        </div>
+        <ul class="list">
+          {ordered.map((item) => {
+            const { entry, measured } = item;
+            const topic = topicOf.get(item)!;
+            const example = shownExample(entry, measured);
+            const need = accountNeed(item);
+            const src = logo(entry.host);
+            return (
+              <li data-category={entry.category} data-topic={topic.id} data-name={entry.displayName} data-account={need} data-text={`${entry.displayName} ${entry.host} ${entry.description} ${entry.category} ${entry.keywords?.join(' ') ?? ''} ${measured.tools.filter((t) => !t.removedAt).map((t) => t.name).join(' ')}`}>
+                <span class="logo">{src ? <img src={src} alt="" width="44" height="44" loading="lazy" decoding="async" /> : <svg class="ico" aria-hidden="true"><use href={`#i-${TOPIC_ICON[topic.name]}`} /></svg>}</span>
+                <div>
+                  <h2 style={nameTransition(entry.host)}><a href={`/info/${entry.host}/`}>{entry.displayName}</a></h2>
+                  <p class="where">{entry.category}{newest.has(entry.host) && <> <span class="new" data-new={entry.publishedAt}>Új</span></>}</p>
+                  <p>{entry.description}</p>
+                  {example && <p class="example">Kérdezd meg: „{example.question}”</p>}
+                </div>
+                {/* Az ikon a kártyát fedő link fölött áll, hogy egérrel megjelenjen a felirata; a benne lévő link miatt a kattintás is a kártyát nyitja. */}
+                {need && <span class="need" data-need={need} role="img" aria-label={ACCOUNT[need].label} title={ACCOUNT[need].label}><a href={`/info/${entry.host}/`} tabindex="-1" aria-hidden="true"><svg class="ico"><use href={`#i-${ACCOUNT[need].icon}`} /></svg></a></span>}
+              </li>
+            );
+          })}
+        </ul>
+        <nav class="pager" aria-label="Oldalak" hidden></nav>
+        <p class="empty" data-empty hidden>Nincs ilyen szolgáltatás a katalógusban. <button type="button">Szűrők törlése</button>. Weboldalt keresel, amelyet az AI ügynök a böngésződben használ? Nézd meg a <span class="whitespace-nowrap"><a href="https://webmcp.hu">webmcp.hu</a>-n</span>.</p>
+      </section>
+    )}
+    <aside class="side" aria-label="További lehetőségek">
+      {talks.length > 0 && (
+        <section class="talk" aria-label="Valódi beszélgetés">
+          {talks.map(({ item, question, answer, date, article, note }, i) => {
+            const { host, displayName } = item.entry;
+            const src = logo(host);
+            return (
+              <div class:list={['turn', { on: i === 0 }]}>
+                <p class="you"><span class="sr">Te: </span>{question}</p>
+                <div>
+                  <p class="from"><strong>Claude</strong> <span class="sr">válaszol, ezen a kapcsolaton át: </span><span class="via"><span class="logo">{src ? <img src={src} alt="" width="20" height="20" decoding="async" /> : <svg class="ico" aria-hidden="true"><use href={`#i-${TOPIC_ICON[topicOf.get(item)!.name]}`} /></svg>}</span>{displayName}</span></p>
+                  <p>{answer}</p>
+                </div>
+                <p class="source">A választ {date} kértük le {article} <a href={`/info/${host}/`}>{displayName}</a> kapcsolatán át.{note && ` ${note}`}</p>
+              </div>
+            );
+          })}
+          {/* Még a kirajzolás előtt választ, így a csere nem látszik és nem tol el semmit. JavaScript nélkül az első marad. */}
+          <script is:inline>
+            {
+              const turns = document.querySelectorAll('.turn');
+              const now = Math.floor(Math.random() * turns.length);
+              turns.forEach((turn, i) => turn.classList.toggle('on', i === now));
+            }
+          </script>
+        </section>
+      )}
+      {items.length > 0 && (
+        <section class="themes">
+          <h2>Témák</h2>
+          <div>
+            {sections.map((t) => <button type="button" data-tema={t.id} aria-pressed="false">{t.name} <span>{t.items.length}</span></button>)}
+          </div>
+        </section>
+      )}
+      <section class="sister">
+        <p>Olyan weboldalt keresel, amelyet az AI ügynök a böngésződben használ? Azt a <span class="whitespace-nowrap"><a href="https://webmcp.hu">webmcp.hu</a>-n</span> találod.</p>
+        <p><a href="https://webmcp.hu/mi-az-a-webmcp/#mcp">Mi a különbség az MCP és a WebMCP között?</a></p>
+      </section>
+    </aside>
+  </div>
+</Base>
+<script>
+  // Hibás címnél a beküldés oldal innen írja vissza a beírt szöveget (bekuldes.astro).
+  const address = document.querySelector<HTMLInputElement>('#oldal')!;
+  address.form!.addEventListener('submit', () => { try { sessionStorage.setItem('mcplist-bekuldes', address.value); } catch {} });
+
+  // A ragadós oldalsáv magassága a CSS-nek: a látható témák száma változtatja.
+  const side = document.querySelector<HTMLElement>('.side')!;
+  new ResizeObserver(() => side.style.setProperty('--side', `${side.offsetHeight}px`)).observe(side);
+
+  // Az „Új” felirat a publikálás utáni 14. napig látszik. A lap statikus, ezért a lejáratot a böngésző dönti el.
+  const today = Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Budapest' }).format(new Date()));
+  for (const el of document.querySelectorAll<HTMLElement>('[data-new]')) el.classList.toggle('on', today - Date.parse(el.dataset.new!) <= 14 * 864e5);
+
+  const form = document.querySelector<HTMLFormElement>('.filters');
+  if (form) {
+    const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const field = <T extends HTMLElement>(name: string) => form.elements.namedItem(name) as T;
+    const q = field<HTMLInputElement>('q');
+    const tema = field<HTMLSelectElement>('tema');
+    const free = field<HTMLInputElement>('fiok');
+    const rend = field<HTMLSelectElement>('rend');
+    const list = document.querySelector<HTMLElement>('.list')!;
+    const rows = [...list.querySelectorAll('li')].map((el) => ({ el, text: fold(el.dataset.text!), topic: el.dataset.topic!, free: el.dataset.account === 'none' }));
+    const byName = [...rows].sort((a, b) => a.el.dataset.name!.localeCompare(b.el.dataset.name!, 'hu'));
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-tema]')];
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const head = document.querySelector<HTMLElement>('.list-head')!;
+    const sister = document.querySelector<HTMLElement>('.sister p')!;
+    const pager = document.querySelector<HTMLElement>('.pager')!;
+    const PER_PAGE = 25;
+    let sorted = '';
+    // Szűrés és rendezés után az első oldal jön, ezért az oldalszámot csak a lapozó és a cím betöltése adja meg.
+    const apply = (page = 1) => {
+      if (rend.value !== sorted) list.append(...((sorted = rend.value) ? byName : rows).map((r) => r.el));
+      const words = fold(q.value).split(/\s+/).filter(Boolean);
+      const counts = new Map<string, number>();
+      const found: HTMLElement[] = [];
+      for (const row of rend.value ? byName : rows) {
+        const match = (!free.checked || row.free) && words.every((w) => row.text.includes(w));
+        if (match) counts.set(row.topic, (counts.get(row.topic) ?? 0) + 1);
+        row.el.hidden = !match || (!!tema.value && tema.value !== row.topic);
+        if (!row.el.hidden) found.push(row.el);
+      }
+      const shown = found.length;
+      const pages = Math.ceil(shown / PER_PAGE);
+      const current = Math.min(Math.max(Math.trunc(page) || 1, 1), pages || 1);
+      // A többi oldal tételeit nem a hidden rejti, hogy nyomtatásban minden találat meglegyen.
+      found.forEach((el, i) => el.toggleAttribute('data-off', Math.floor(i / PER_PAGE) !== current - 1));
+      // A darabszám a többi szűrő szerinti találat, a kiválasztott téma mindig látszik.
+      for (const chip of chips) {
+        const n = counts.get(chip.dataset.tema!) ?? 0;
+        const on = chip.dataset.tema === tema.value;
+        chip.hidden = !n && !on;
+        chip.setAttribute('aria-pressed', String(on));
+        chip.querySelector('span')!.textContent = String(n);
+      }
+      document.querySelector('[data-count]')!.textContent = String(shown);
+      empty.hidden = shown > 0;
+      sister.hidden = shown === 0;
+      const url = new URL(location.href);
+      url.searchParams.delete('kategoria'); // a megszűnt kategóriaválasztó régi címe
+      for (const [name, value] of [['q', q.value], ['tema', tema.value], ['fiok', free.checked && free.value], ['rend', rend.value]] as const) value ? url.searchParams.set(name, value) : url.searchParams.delete(name);
+      const pageUrl = (n: number) => { n > 1 ? url.searchParams.set('oldal', String(n)) : url.searchParams.delete('oldal'); return url.href; };
+      pager.hidden = pages < 2;
+      pager.replaceChildren(...Array.from({ length: pages }, (_, i) => {
+        const a = document.createElement('a');
+        a.href = pageUrl(i + 1);
+        a.textContent = String(i + 1);
+        a.setAttribute('aria-label', `${i + 1}. oldal`);
+        if (i + 1 === current) a.setAttribute('aria-current', 'page');
+        return a;
+      }));
+      history.replaceState(history.state, '', pageUrl(current));
+    };
+    // Választáskor a sorok a helyükre csúsznak. Gépeléskor nem: ott minden leütés azonnal frissít.
+    let moving: ViewTransition | undefined;
+    const animate = (update: () => void) => {
+      if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return update();
+      list.classList.add('moving');
+      const current = moving = document.startViewTransition(update);
+      current.finished.finally(() => { if (current === moving) list.classList.remove('moving'); });
+    };
+    const load = () => {
+      const params = new URLSearchParams(location.search);
+      q.value = params.get('q') ?? '';
+      for (const [select, name] of [[tema, 'tema'], [rend, 'rend']] as const) {
+        select.value = params.get(name) ?? '';
+        if (select.selectedIndex < 0) select.value = '';
+      }
+      free.checked = params.get('fiok') === free.value;
+      apply(Number(params.get('oldal')));
+    };
+    // A találat a hajtásnál kívül eshet; csak akkor görget, ha nincs látható.
+    const reveal = () => (list.querySelector<HTMLElement>('li:not([hidden], [data-off])') ?? empty).scrollIntoView({ block: 'nearest' });
+    // Új keresés a többi szűrő nélkül. A sorrend marad.
+    const search = (text: string) => { q.value = text; tema.value = ''; free.checked = false; apply(); };
+    addEventListener('popstate', load);
+    form.addEventListener('input', (e) => (e.target === q ? apply() : animate(() => apply())));
+    rend.addEventListener('input', () => animate(() => apply()));
+    form.addEventListener('submit', (e) => { e.preventDefault(); reveal(); });
+    empty.querySelector('button')!.addEventListener('click', () => animate(() => { search(''); q.focus(); }));
+    for (const b of form.querySelectorAll<HTMLButtonElement>('[data-example]')) {
+      b.addEventListener('click', () => animate(() => { search(b.dataset.example!); reveal(); }));
+    }
+    pager.addEventListener('click', (e) => {
+      const link = (e.target as Element).closest('a');
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // új lapon a böngésző nyitja meg
+      e.preventDefault();
+      if (link.ariaCurrent) return;
+      animate(() => {
+        // Az új bejegyzés még a csere előtt jön létre: a rövidebb oldal különben elállítaná a Vissza görgetési helyét.
+        history.pushState(history.state, '', link.href);
+        apply(Number(link.textContent));
+        // A lapozó újrarajzolódik: a fókusz a lista elejére kerül, onnan megy tovább a Tab.
+        head.focus({ preventScroll: true });
+        head.scrollIntoView();
+      });
+    });
+    for (const chip of chips) {
+      chip.addEventListener('click', () => animate(() => {
+        tema.value = chip.dataset.tema === tema.value ? '' : chip.dataset.tema!;
+        apply();
+        reveal();
+        if (chip.hidden) q.focus(); // találat nélkül a gomb eltűnik, a fókusz ne vesszen el
+      }));
+    }
+    // Amit a szkript indulása előtt már beírtak vagy kiválasztottak, azt nem írja felül a cím.
+    // A böngésző által visszaállított, a címmel egyező mező nem változtatás: ott a cím oldalszáma is marad.
+    const params = new URLSearchParams(location.search);
+    const changed = Object.entries({ q: q.value, tema: tema.value, fiok: free.checked ? free.value : '', rend: rend.value }).some(([name, value]) => value && value !== params.get(name));
+    if (changed) apply();
+    else load();
+  }
+</script>

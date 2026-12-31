@@ -1,0 +1,12 @@
+[Unit]
+Description=mcplist.hu heti MCP mérés (mérés, export, PR)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/mcplist-hu
+ExecStart=%h/mcplist-hu/ops/mcplist-heti.sh
+# A mérés pár perc; a zárra legfeljebb egy órát vár.
+TimeoutStartSec=2h
+Nice=10

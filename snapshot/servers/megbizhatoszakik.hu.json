@@ -1,0 +1,105 @@
+{
+ "host": "megbizhatoszakik.hu",
+ "docs": {
+  "url": "https://megbizhatoszakik.hu/api/",
+  "finalUrl": "https://megbizhatoszakik.hu/api/",
+  "httpStatus": 200,
+  "title": "MCP szerver és API | Megbízható Szakik",
+  "description": "Ellenőrzött magyar szakemberlisták AI-asszisztenseknek (MCP) és fejlesztőknek (JSON API).",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://megbizhatoszakik.hu/mcp",
+ "transport": "streamable-http",
+ "auth": "none",
+ "level": "protocol-verified",
+ "serverInfo": {
+  "name": "megbizhato-szakik",
+  "title": "Megbízható Szakik",
+  "version": "1.0.1"
+ },
+ "protocolVersion": "2025-11-25",
+ "toolCount": 3,
+ "firstSeenAt": "2026-12-24T23:54:18.928Z",
+ "lastProbeAt": "2026-12-24T23:54:18.928Z",
+ "firstOkAt": "2026-12-24T23:54:18.928Z",
+ "lastOkAt": "2026-12-24T23:54:18.928Z",
+ "endpointOkAt": "2026-12-24T23:54:18.928Z",
+ "missStreak": 0,
+ "httpStatus": 200,
+ "lastError": null,
+ "tools": [
+  {
+   "name": "lefedettseg",
+   "title": "Hol van ellenőrzött lista?",
+   "description": "Mely szakmákra és településekre van már ellenőrzött lista. Which trades and towns are covered.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   },
+   "annotations": {
+    "title": "Hol van ellenőrzött lista?",
+    "readOnlyHint": true,
+    "openWorldHint": false,
+    "idempotentHint": true
+   },
+   "firstSeenAt": "2026-12-24T23:54:18.928Z",
+   "lastSeenAt": "2026-12-24T23:54:18.928Z",
+   "removedAt": null
+  },
+  {
+   "name": "modszertan",
+   "title": "Így válogatunk",
+   "description": "Hogyan válogat a Megbízható Szakik, és mit jelent nálunk a „megbízható”. How companies are verified and scored.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   },
+   "annotations": {
+    "title": "Így válogatunk",
+    "readOnlyHint": true,
+    "openWorldHint": false,
+    "idempotentHint": true
+   },
+   "firstSeenAt": "2026-12-24T23:54:18.928Z",
+   "lastSeenAt": "2026-12-24T23:54:18.928Z",
+   "removedAt": null
+  },
+  {
+   "name": "szakember_ajanlas",
+   "title": "Ellenőrzött szakemberek ajánlása",
+   "description": "Ellenőrzött, megbízható szakemberek egy szakmára és magyar településre (vagy budapesti kerületre), sorrendben, minősítéssel, indoklással, telefonszámmal és weboldallal. Minden cégnél ellenőriztük a kötelező képesítést a hatósági nyilvántartásban, hogy működik, és hogy valóban ezzel foglalkozik. Verified tradespeople in a Hungarian town or Budapest district (e.g. heat pump installers, air-conditioning installers). Ranking cannot be bought.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "szakma": {
+      "type": "string",
+      "description": "A szakma szabadon, pl. „hőszivattyú”, „klímaszerelés”, „légkondi” (trade, free text, Hungarian or English)"
+     },
+     "telepules": {
+      "type": "string",
+      "description": "Település vagy budapesti kerület, pl. „Győr”, „Debrecen”, „Budapest XII. kerület”, „1121” (town, district or Budapest postcode)"
+     },
+     "max": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Legfeljebb ennyi cég (alapból mind)"
+     }
+    },
+    "required": [
+     "szakma",
+     "telepules"
+    ]
+   },
+   "annotations": {
+    "title": "Ellenőrzött szakemberek ajánlása",
+    "readOnlyHint": true,
+    "openWorldHint": false,
+    "idempotentHint": true
+   },
+   "firstSeenAt": "2026-12-24T23:54:18.928Z",
+   "lastSeenAt": "2026-12-24T23:54:18.928Z",
+   "removedAt": null
+  }
+ ]
+}

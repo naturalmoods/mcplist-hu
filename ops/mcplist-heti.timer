@@ -1,0 +1,10 @@
+[Unit]
+Description=mcplist.hu heti MCP mérés szerda hajnalban
+
+[Timer]
+OnCalendar=Wed *-*-* 03:00:00 Europe/Budapest
+RandomizedDelaySec=30m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

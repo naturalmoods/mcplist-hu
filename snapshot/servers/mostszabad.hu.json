@@ -1,0 +1,28 @@
+{
+ "host": "mostszabad.hu",
+ "docs": {
+  "url": "https://mostszabad.hu/ai",
+  "finalUrl": "https://mostszabad.hu/ai",
+  "httpStatus": 200,
+  "title": "A Claude és más AI-asszisztensek csatlakoztatása",
+  "description": "Így kapcsolhatod össze a Claude-ot vagy bármelyik MCP-t támogató AI-asszisztenst a Mostszabaddal, így döntheted el, mit láthat és mit módosíthat, és így követheted a tevékenységnaplóban, mit csinált.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://mostszabad.hu/api/mcp",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:19.094Z",
+ "lastProbeAt": "2026-12-24T23:54:19.094Z",
+ "firstOkAt": "2026-12-24T23:54:19.094Z",
+ "lastOkAt": "2026-12-24T23:54:19.094Z",
+ "endpointOkAt": "2026-12-24T23:54:19.094Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}

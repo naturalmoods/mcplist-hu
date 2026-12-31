@@ -1,0 +1,28 @@
+{
+ "host": "linkster.hu",
+ "docs": {
+  "url": "https://www.linkster.hu/ai",
+  "finalUrl": "https://www.linkster.hu/ai",
+  "httpStatus": 200,
+  "title": "LINKSTER • Portál",
+  "description": "A Linkster Portál: helyek, szolgáltatók és vállalkozások adatlapjai kategóriákra bontva – nyitvatartással, térképpel, „Közelemben” kereséssel és AI-támogatott találatokkal.",
+  "lang": "hu",
+  "mentionsMcp": true
+ },
+ "endpointUrl": null,
+ "transport": null,
+ "auth": "unknown",
+ "level": "documented",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:18.888Z",
+ "lastProbeAt": "2026-12-24T23:54:18.888Z",
+ "firstOkAt": "2026-12-24T23:54:18.888Z",
+ "lastOkAt": "2026-12-24T23:54:18.888Z",
+ "endpointOkAt": null,
+ "missStreak": 0,
+ "httpStatus": null,
+ "lastError": null,
+ "tools": []
+}

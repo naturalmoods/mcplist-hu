@@ -1,0 +1,28 @@
+{
+ "host": "posty.hu",
+ "docs": {
+  "url": "https://posty.hu/en/docs/mcp",
+  "finalUrl": "https://posty.hu/en/docs/mcp",
+  "httpStatus": 200,
+  "title": "MCP server for AI agents: schedule posts | Posty Docs",
+  "description": "The Posty MCP server lets AI agents schedule social media posts. What it is for, which URL your client connects to, which key it needs, and what the agent sees.",
+  "lang": "en",
+  "mentionsMcp": true
+ },
+ "endpointUrl": "https://api.posty.hu/mcp-oauth",
+ "transport": "streamable-http",
+ "auth": "oauth",
+ "level": "auth-verified",
+ "serverInfo": null,
+ "protocolVersion": null,
+ "toolCount": 0,
+ "firstSeenAt": "2026-12-24T23:54:21.812Z",
+ "lastProbeAt": "2026-12-24T23:54:21.812Z",
+ "firstOkAt": "2026-12-24T23:54:21.812Z",
+ "lastOkAt": "2026-12-24T23:54:21.812Z",
+ "endpointOkAt": "2026-12-24T23:54:21.812Z",
+ "missStreak": 0,
+ "httpStatus": 401,
+ "lastError": null,
+ "tools": []
+}
