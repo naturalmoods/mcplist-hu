@@ -18,6 +18,7 @@ for (const path of ['/', '/meres/', ...listed().slice(0, 1).map((i) => `/info/${
     expect(box.x + box.width).toBeLessThanOrEqual(320);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await expect(foot).toContainText('Üzemeltető: Cre-Art Stúdió Bt.');
+    await expect(foot.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/naturalmoods/mcplist-hu');
     if (listed().length) await expect(foot.locator('time')).toBeVisible();
     await foot.getByRole('link', { name: 'Részletek' }).click();
     await expect(page).toHaveURL(/\/meres\/#mcp$/);
