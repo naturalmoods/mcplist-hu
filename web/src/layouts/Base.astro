@@ -50,6 +50,7 @@ const measuredAt = listed().map((s) => s.measured.lastProbeAt).sort().at(-1) ?? 
       <p class="foot-mcp">Ez a katalógus is összeköthető az AI asszisztenseddel: MCP szerverén át magyar szolgáltatásokat kereshetsz, regisztráció nélkül. A címe: <code>{site.url}/mcp</code> <a href="/meres/#mcp">Részletek</a></p>
       <div>
         <p>Üzemeltető: <a href="https://creart.hu">Cre-Art Stúdió Bt.</a></p>
+        <p>Nyílt forráskód: <a href="https://github.com/naturalmoods/mcplist-hu">GitHub</a></p>
         {measuredAt && <p>Utolsó mérés: <time datetime={measuredAt}>{huDate(measuredAt)}</time></p>}
       </div>
     </footer>
