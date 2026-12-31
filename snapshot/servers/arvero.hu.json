@@ -21,10 +21,10 @@
  "protocolVersion": "2025-06-18",
  "toolCount": 6,
  "firstSeenAt": "2026-12-24T23:54:17.524Z",
- "lastProbeAt": "2026-12-24T23:54:17.524Z",
+ "lastProbeAt": "2026-12-30T02:06:49.726Z",
  "firstOkAt": "2026-12-24T23:54:17.524Z",
- "lastOkAt": "2026-12-24T23:54:17.524Z",
- "endpointOkAt": "2026-12-24T23:54:17.524Z",
+ "lastOkAt": "2026-12-30T02:06:49.726Z",
+ "endpointOkAt": "2026-12-30T02:06:49.726Z",
  "missStreak": 0,
  "httpStatus": 200,
  "lastError": null,
@@ -58,7 +58,7 @@
    },
    "annotations": null,
    "firstSeenAt": "2026-12-24T23:54:17.524Z",
-   "lastSeenAt": "2026-12-24T23:54:17.524Z",
+   "lastSeenAt": "2026-12-30T02:06:49.726Z",
    "removedAt": null
   },
   {
@@ -72,7 +72,7 @@
    },
    "annotations": null,
    "firstSeenAt": "2026-12-24T23:54:17.524Z",
-   "lastSeenAt": "2026-12-24T23:54:17.524Z",
+   "lastSeenAt": "2026-12-30T02:06:49.726Z",
    "removedAt": null
   },
   {
@@ -90,7 +90,7 @@
    },
    "annotations": null,
    "firstSeenAt": "2026-12-24T23:54:17.524Z",
-   "lastSeenAt": "2026-12-24T23:54:17.524Z",
+   "lastSeenAt": "2026-12-30T02:06:49.726Z",
    "removedAt": null
   },
   {
@@ -114,7 +114,9 @@
        "lakas",
        "telek",
        "kert",
-       "fold"
+       "fold",
+       "egyeb",
+       "unknown"
       ]
      },
      "napok": {
@@ -131,7 +133,7 @@
    },
    "annotations": null,
    "firstSeenAt": "2026-12-24T23:54:17.524Z",
-   "lastSeenAt": "2026-12-24T23:54:17.524Z",
+   "lastSeenAt": "2026-12-30T02:06:49.726Z",
    "removedAt": null
   },
   {
@@ -154,7 +156,7 @@
    },
    "annotations": null,
    "firstSeenAt": "2026-12-24T23:54:17.524Z",
-   "lastSeenAt": "2026-12-24T23:54:17.524Z",
+   "lastSeenAt": "2026-12-30T02:06:49.726Z",
    "removedAt": null
   },
   {
@@ -179,7 +181,9 @@
        "lakas",
        "telek",
        "kert",
-       "fold"
+       "fold",
+       "egyeb",
+       "unknown"
       ]
      },
      "max_ar": {
@@ -205,7 +209,7 @@
    },
    "annotations": null,
    "firstSeenAt": "2026-12-24T23:54:17.524Z",
-   "lastSeenAt": "2026-12-24T23:54:17.524Z",
+   "lastSeenAt": "2026-12-30T02:06:49.726Z",
    "removedAt": null
   }
  ]

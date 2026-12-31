@@ -2,27 +2,143 @@
  "host": "licitgarazs.hu",
  "docs": {
   "url": "https://licitgarazs.hu/api",
-  "finalUrl": null,
-  "httpStatus": null,
-  "title": null,
-  "description": null,
-  "lang": null,
-  "mentionsMcp": false
+  "finalUrl": "https://licitgarazs.hu/api",
+  "httpStatus": 200,
+  "title": "API és gépi elérés | Licitgarázs",
+  "description": "Ingyenes, azonosítás nélküli JSON API és MCP a Licitgarázs aktív árveréseihez. Az MBVK, a NAV, az MNV, az EÉR és a BKV árai külön maradnak.",
+  "lang": "hu",
+  "mentionsMcp": true
  },
  "endpointUrl": "https://licitgarazs.hu/mcp",
- "transport": null,
- "auth": "unknown",
- "level": null,
- "serverInfo": null,
- "protocolVersion": null,
- "toolCount": 0,
+ "transport": "streamable-http",
+ "auth": "none",
+ "level": "protocol-verified",
+ "serverInfo": {
+  "name": "licitgarazs",
+  "title": null,
+  "version": "1.0.0"
+ },
+ "protocolVersion": "2025-11-25",
+ "toolCount": 3,
  "firstSeenAt": "2026-12-24T23:54:33.852Z",
- "lastProbeAt": "2026-12-24T23:54:33.852Z",
- "firstOkAt": null,
- "lastOkAt": null,
- "endpointOkAt": null,
+ "lastProbeAt": "2026-12-30T02:06:55.133Z",
+ "firstOkAt": "2026-12-30T02:06:55.133Z",
+ "lastOkAt": "2026-12-30T02:06:55.133Z",
+ "endpointOkAt": "2026-12-30T02:06:55.133Z",
  "missStreak": 0,
- "httpStatus": null,
- "lastError": "docs:robots-timeout endpoint:robots-timeout",
- "tools": []
+ "httpStatus": 200,
+ "lastError": null,
+ "tools": [
+  {
+   "name": "get_auction",
+   "title": null,
+   "description": "Egy aktív tétel szanitizált adatai az id alapján (például mnv-50533). A válasz a https://licitgarazs.hu/arveres/... címet idézi.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Forrás és forrásazonosító, kötőjellel: mnv-50533."
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-30T02:06:55.133Z",
+   "lastSeenAt": "2026-12-30T02:06:55.133Z",
+   "removedAt": null
+  },
+  {
+   "name": "search_auctions",
+   "title": null,
+   "description": "Aktív gépjármű- és munkagép-árverések keresése. A találatok szanitizáltak, a hivatkozás https://licitgarazs.hu/arveres/... . Az árak forrásonként külön értendők.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "forras": {
+      "type": "string",
+      "description": "Forrás: mbvk, nav, nav_vpop, nav_hagy, mnv, eer, bkv. Alias: source."
+     },
+     "source": {
+      "type": "string"
+     },
+     "tipus": {
+      "type": "string",
+      "description": "Kategória, ugyanaz, mint a kereső tipus mezője. Alias: category, type."
+     },
+     "category": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "marka": {
+      "type": "string",
+      "description": "Márka. Alias: make, brand."
+     },
+     "make": {
+      "type": "string"
+     },
+     "brand": {
+      "type": "string"
+     },
+     "hely": {
+      "type": "string",
+      "description": "Település. Alias: megye, county, location, city."
+     },
+     "megye": {
+      "type": "string"
+     },
+     "county": {
+      "type": "string"
+     },
+     "location": {
+      "type": "string"
+     },
+     "city": {
+      "type": "string"
+     },
+     "ar_ig": {
+      "type": "string",
+      "description": "Legfeljebb ekkora ár forintban. Alias: max_price."
+     },
+     "max_price": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "1–100, alapértelmezés 20."
+     },
+     "offset": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-30T02:06:55.133Z",
+   "lastSeenAt": "2026-12-30T02:06:55.133Z",
+   "removedAt": null
+  },
+  {
+   "name": "source_statistics",
+   "title": null,
+   "description": "Aktív tételek darabszáma és árstatisztikája forrásonként (MBVK, NAV, MNV, EÉR, BKV). Nem ad közös átlagot vagy mediánt.",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+   },
+   "annotations": null,
+   "firstSeenAt": "2026-12-30T02:06:55.133Z",
+   "lastSeenAt": "2026-12-30T02:06:55.133Z",
+   "removedAt": null
+  }
+ ]
 }

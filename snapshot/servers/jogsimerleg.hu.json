@@ -21,10 +21,10 @@
  "protocolVersion": "2025-06-18",
  "toolCount": 5,
  "firstSeenAt": "2026-12-24T23:54:18.642Z",
- "lastProbeAt": "2026-12-24T23:54:18.642Z",
+ "lastProbeAt": "2026-12-30T02:06:53.046Z",
  "firstOkAt": "2026-12-24T23:54:18.642Z",
- "lastOkAt": "2026-12-24T23:54:18.642Z",
- "endpointOkAt": "2026-12-24T23:54:18.642Z",
+ "lastOkAt": "2026-12-30T02:06:53.046Z",
+ "endpointOkAt": "2026-12-30T02:06:53.046Z",
  "missStreak": 0,
  "httpStatus": 200,
  "lastError": null,
@@ -51,7 +51,7 @@
    },
    "annotations": null,
    "firstSeenAt": "2026-12-24T23:54:18.642Z",
-   "lastSeenAt": "2026-12-24T23:54:18.642Z",
+   "lastSeenAt": "2026-12-30T02:06:53.046Z",
    "removedAt": null
   },
   {
@@ -71,7 +71,7 @@
    },
    "annotations": null,
    "firstSeenAt": "2026-12-24T23:54:18.642Z",
-   "lastSeenAt": "2026-12-24T23:54:18.642Z",
+   "lastSeenAt": "2026-12-30T02:06:53.046Z",
    "removedAt": null
   },
   {
@@ -89,7 +89,7 @@
    },
    "annotations": null,
    "firstSeenAt": "2026-12-24T23:54:18.642Z",
-   "lastSeenAt": "2026-12-24T23:54:18.642Z",
+   "lastSeenAt": "2026-12-30T02:06:53.046Z",
    "removedAt": null
   },
   {
@@ -134,7 +134,7 @@
    },
    "annotations": null,
    "firstSeenAt": "2026-12-24T23:54:18.642Z",
-   "lastSeenAt": "2026-12-24T23:54:18.642Z",
+   "lastSeenAt": "2026-12-30T02:06:53.046Z",
    "removedAt": null
   },
   {
@@ -171,7 +171,7 @@
    },
    "annotations": null,
    "firstSeenAt": "2026-12-24T23:54:18.642Z",
-   "lastSeenAt": "2026-12-24T23:54:18.642Z",
+   "lastSeenAt": "2026-12-30T02:06:53.046Z",
    "removedAt": null
   }
  ]

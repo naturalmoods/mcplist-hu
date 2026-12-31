@@ -17,11 +17,11 @@
  "protocolVersion": null,
  "toolCount": 0,
  "firstSeenAt": "2026-12-24T23:54:18.148Z",
- "lastProbeAt": "2026-12-24T23:54:18.148Z",
+ "lastProbeAt": "2026-12-30T02:06:49.889Z",
  "firstOkAt": null,
  "lastOkAt": null,
  "endpointOkAt": null,
- "missStreak": 1,
+ "missStreak": 2,
  "httpStatus": 401,
  "lastError": "endpoint:http-401",
  "tools": []

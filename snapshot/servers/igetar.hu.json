@@ -21,10 +21,10 @@
  "protocolVersion": "2025-11-25",
  "toolCount": 10,
  "firstSeenAt": "2026-12-24T23:54:19.457Z",
- "lastProbeAt": "2026-12-24T23:54:19.457Z",
+ "lastProbeAt": "2026-12-30T02:06:54.022Z",
  "firstOkAt": "2026-12-24T23:54:19.457Z",
- "lastOkAt": "2026-12-24T23:54:19.457Z",
- "endpointOkAt": "2026-12-24T23:54:19.457Z",
+ "lastOkAt": "2026-12-30T02:06:54.022Z",
+ "endpointOkAt": "2026-12-30T02:06:54.022Z",
  "missStreak": 0,
  "httpStatus": 200,
  "lastError": null,
@@ -64,7 +64,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:19.457Z",
-   "lastSeenAt": "2026-12-24T23:54:19.457Z",
+   "lastSeenAt": "2026-12-30T02:06:54.022Z",
    "removedAt": null
   },
   {
@@ -107,7 +107,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:19.457Z",
-   "lastSeenAt": "2026-12-24T23:54:19.457Z",
+   "lastSeenAt": "2026-12-30T02:06:54.022Z",
    "removedAt": null
   },
   {
@@ -141,7 +141,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:19.457Z",
-   "lastSeenAt": "2026-12-24T23:54:19.457Z",
+   "lastSeenAt": "2026-12-30T02:06:54.022Z",
    "removedAt": null
   },
   {
@@ -166,7 +166,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:19.457Z",
-   "lastSeenAt": "2026-12-24T23:54:19.457Z",
+   "lastSeenAt": "2026-12-30T02:06:54.022Z",
    "removedAt": null
   },
   {
@@ -204,7 +204,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:19.457Z",
-   "lastSeenAt": "2026-12-24T23:54:19.457Z",
+   "lastSeenAt": "2026-12-30T02:06:54.022Z",
    "removedAt": null
   },
   {
@@ -234,7 +234,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:19.457Z",
-   "lastSeenAt": "2026-12-24T23:54:19.457Z",
+   "lastSeenAt": "2026-12-30T02:06:54.022Z",
    "removedAt": null
   },
   {
@@ -258,7 +258,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:19.457Z",
-   "lastSeenAt": "2026-12-24T23:54:19.457Z",
+   "lastSeenAt": "2026-12-30T02:06:54.022Z",
    "removedAt": null
   },
   {
@@ -286,7 +286,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:19.457Z",
-   "lastSeenAt": "2026-12-24T23:54:19.457Z",
+   "lastSeenAt": "2026-12-30T02:06:54.022Z",
    "removedAt": null
   },
   {
@@ -332,7 +332,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:19.457Z",
-   "lastSeenAt": "2026-12-24T23:54:19.457Z",
+   "lastSeenAt": "2026-12-30T02:06:54.022Z",
    "removedAt": null
   },
   {
@@ -378,7 +378,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:19.457Z",
-   "lastSeenAt": "2026-12-24T23:54:19.457Z",
+   "lastSeenAt": "2026-12-30T02:06:54.022Z",
    "removedAt": null
   }
  ]

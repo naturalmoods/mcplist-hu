@@ -3,7 +3,7 @@
  "docs": {
   "url": "https://helloteam.hu/hu/tudastar/mcp-crm-chatgpt-claude",
   "finalUrl": "https://helloteam.hu/hu/tudastar/mcp-crm-chatgpt-claude",
-  "httpStatus": 200,
+  "httpStatus": 429,
   "title": "MCP: így használd a CRM-et ChatGPT-vel vagy Claude-dal",
   "description": "MCP és CRM: így kötöd be a HelloTeamet ChatGPT-be, Claude-ba vagy más MCP-kliensbe API-kulccsal, és így szabályozod, mit láthat és tehet az AI.",
   "lang": "hu",
@@ -17,12 +17,12 @@
  "protocolVersion": null,
  "toolCount": 0,
  "firstSeenAt": "2026-12-24T23:54:18.032Z",
- "lastProbeAt": "2026-12-24T23:54:18.032Z",
+ "lastProbeAt": "2026-12-30T02:06:51.951Z",
  "firstOkAt": "2026-12-24T23:54:18.032Z",
  "lastOkAt": "2026-12-24T23:54:18.032Z",
  "endpointOkAt": null,
  "missStreak": 0,
- "httpStatus": null,
- "lastError": "endpoint:robots-disallow:*",
+ "httpStatus": 404,
+ "lastError": "docs:http-429 endpoint:http-404",
  "tools": []
 }

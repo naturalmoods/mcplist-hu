@@ -21,10 +21,10 @@
  "protocolVersion": "2025-06-18",
  "toolCount": 2,
  "firstSeenAt": "2026-12-24T23:54:24.976Z",
- "lastProbeAt": "2026-12-24T23:54:24.976Z",
+ "lastProbeAt": "2026-12-30T02:07:03.177Z",
  "firstOkAt": "2026-12-24T23:54:24.976Z",
- "lastOkAt": "2026-12-24T23:54:24.976Z",
- "endpointOkAt": "2026-12-24T23:54:24.976Z",
+ "lastOkAt": "2026-12-30T02:07:03.177Z",
+ "endpointOkAt": "2026-12-30T02:07:03.177Z",
  "missStreak": 0,
  "httpStatus": 200,
  "lastError": null,
@@ -76,7 +76,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:24.976Z",
-   "lastSeenAt": "2026-12-24T23:54:24.976Z",
+   "lastSeenAt": "2026-12-30T02:07:03.177Z",
    "removedAt": null
   },
   {
@@ -101,7 +101,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:24.976Z",
-   "lastSeenAt": "2026-12-24T23:54:24.976Z",
+   "lastSeenAt": "2026-12-30T02:07:03.177Z",
    "removedAt": null
   }
  ]

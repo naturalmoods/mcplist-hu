@@ -880,6 +880,21 @@
       "account": "required"
     },
     {
+      "host": "okosotthon.mcp.titkai.hu",
+      "docsUrl": "https://okosotthon.mcp.titkai.hu/",
+      "endpointUrl": "https://okosotthon.mcp.titkai.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "Új jelölt: mérés és kurálás előtt."
+    },
+    {
       "host": "optimonk.com",
       "docsUrl": "https://support.optimonk.com/hu/articles/api-keys-and-the-mcp-endpoint",
       "endpointUrl": "https://agentic.optimonk.com/mcp",
@@ -1088,6 +1103,21 @@
       "stateNote": null
     },
     {
+      "host": "smarthome.mcp.titkai.hu",
+      "docsUrl": "https://smarthome.mcp.titkai.hu/",
+      "endpointUrl": "https://smarthome.mcp.titkai.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "Új jelölt: mérés és kurálás előtt."
+    },
+    {
       "host": "sulimerleg.hu",
       "docsUrl": "https://sulimerleg.hu/api/",
       "endpointUrl": "https://api.sulimerleg.hu/mcp",
@@ -1182,6 +1212,21 @@
       "account": "required"
     },
     {
+      "host": "titkai.hu",
+      "docsUrl": "https://titkai.hu/",
+      "endpointUrl": "https://mcp.titkai.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "Új jelölt: mérés és kurálás előtt."
+    },
+    {
       "host": "traintrack.hu",
       "docsUrl": "https://traintrack.hu/info",
       "endpointUrl": "https://traintrack.hu/mcp",
@@ -1211,6 +1256,36 @@
       }
     },
     {
+      "host": "tryxscout.com",
+      "docsUrl": "https://tryxscout.com/data-api",
+      "endpointUrl": "https://tryxscout.com/api/v1/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "Új jelölt: mérés és kurálás előtt."
+    },
+    {
+      "host": "ujnyilaszarok.hu",
+      "docsUrl": "https://ujnyilaszarok.hu/kalkulator/agent-api/",
+      "endpointUrl": "https://ujnyilaszarok.hu/kalkulator/wp-json/uj-agent/v1/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "Új jelölt: mérés és kurálás előtt."
+    },
+    {
       "host": "unas.hu",
       "docsUrl": "https://unas.hu/tudastar/admin/aiadmin-mcp-szerver",
       "endpointUrl": null,
@@ -1233,6 +1308,21 @@
       "account": "required"
     },
     {
+      "host": "vyprodej-regalu.cz",
+      "docsUrl": "https://www.vyprodej-regalu.cz/",
+      "endpointUrl": "https://mcp.vyprodej-regalu.cz/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "Új jelölt: mérés és kurálás előtt."
+    },
+    {
       "host": "xfish.hu",
       "docsUrl": "https://www.xfish.hu/",
       "endpointUrl": "https://www.xfish.hu/app/mcpapi.php",
@@ -1246,6 +1336,21 @@
       "huRelevance": null,
       "state": "review",
       "stateNote": "A szerver él, de a megadott oldal látható szövege nem említi az MCP kapcsolatot, ezért a hivatalossága nem igazolt."
+    },
+    {
+      "host": "yay.hu",
+      "docsUrl": "https://yay.hu/",
+      "endpointUrl": "https://yay.hu/mcp",
+      "entityType": "product",
+      "sourceType": "official",
+      "officialBasis": null,
+      "ownProduct": false,
+      "displayName": null,
+      "description": null,
+      "category": null,
+      "huRelevance": null,
+      "state": "review",
+      "stateNote": "Új jelölt: mérés és kurálás előtt."
     },
     {
       "host": "zeroszamla.hu",

@@ -21,10 +21,10 @@
  "protocolVersion": "2025-06-18",
  "toolCount": 7,
  "firstSeenAt": "2026-12-24T23:54:21.518Z",
- "lastProbeAt": "2026-12-24T23:54:21.518Z",
+ "lastProbeAt": "2026-12-30T02:06:58.837Z",
  "firstOkAt": "2026-12-24T23:54:21.518Z",
- "lastOkAt": "2026-12-24T23:54:21.518Z",
- "endpointOkAt": "2026-12-24T23:54:21.518Z",
+ "lastOkAt": "2026-12-30T02:06:58.837Z",
+ "endpointOkAt": "2026-12-30T02:06:58.837Z",
  "missStreak": 0,
  "httpStatus": 200,
  "lastError": null,
@@ -71,7 +71,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:21.518Z",
-   "lastSeenAt": "2026-12-24T23:54:21.518Z",
+   "lastSeenAt": "2026-12-30T02:06:58.837Z",
    "removedAt": null
   },
   {
@@ -98,7 +98,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:21.518Z",
-   "lastSeenAt": "2026-12-24T23:54:21.518Z",
+   "lastSeenAt": "2026-12-30T02:06:58.837Z",
    "removedAt": null
   },
   {
@@ -125,7 +125,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:21.518Z",
-   "lastSeenAt": "2026-12-24T23:54:21.518Z",
+   "lastSeenAt": "2026-12-30T02:06:58.837Z",
    "removedAt": null
   },
   {
@@ -167,7 +167,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:21.518Z",
-   "lastSeenAt": "2026-12-24T23:54:21.518Z",
+   "lastSeenAt": "2026-12-30T02:06:58.837Z",
    "removedAt": null
   },
   {
@@ -200,7 +200,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:21.518Z",
-   "lastSeenAt": "2026-12-24T23:54:21.518Z",
+   "lastSeenAt": "2026-12-30T02:06:58.837Z",
    "removedAt": null
   },
   {
@@ -227,7 +227,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:21.518Z",
-   "lastSeenAt": "2026-12-24T23:54:21.518Z",
+   "lastSeenAt": "2026-12-30T02:06:58.837Z",
    "removedAt": null
   },
   {
@@ -272,7 +272,7 @@
     "openWorldHint": false
    },
    "firstSeenAt": "2026-12-24T23:54:21.518Z",
-   "lastSeenAt": "2026-12-24T23:54:21.518Z",
+   "lastSeenAt": "2026-12-30T02:06:58.837Z",
    "removedAt": null
   }
  ]

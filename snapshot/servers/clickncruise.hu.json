@@ -20,11 +20,11 @@
  },
  "protocolVersion": "2025-11-25",
  "toolCount": 3,
- "firstSeenAt": "2026-12-27T21:30:34.130Z",
- "lastProbeAt": "2026-12-27T21:30:34.130Z",
- "firstOkAt": "2026-12-27T21:30:34.130Z",
- "lastOkAt": "2026-12-27T21:30:34.130Z",
- "endpointOkAt": "2026-12-27T21:30:34.130Z",
+ "firstSeenAt": "2026-12-30T02:06:50.678Z",
+ "lastProbeAt": "2026-12-30T02:06:50.678Z",
+ "firstOkAt": "2026-12-30T02:06:50.678Z",
+ "lastOkAt": "2026-12-30T02:06:50.678Z",
+ "endpointOkAt": "2026-12-30T02:06:50.678Z",
  "missStreak": 0,
  "httpStatus": 200,
  "lastError": null,
@@ -102,8 +102,8 @@
     "openWorldHint": false,
     "title": "Get a cruise"
    },
-   "firstSeenAt": "2026-12-27T21:30:34.130Z",
-   "lastSeenAt": "2026-12-27T21:30:34.130Z",
+   "firstSeenAt": "2026-12-30T02:06:50.678Z",
+   "lastSeenAt": "2026-12-30T02:06:50.678Z",
    "removedAt": null
   },
   {
@@ -134,8 +134,8 @@
     "openWorldHint": false,
     "title": "List search options"
    },
-   "firstSeenAt": "2026-12-27T21:30:34.130Z",
-   "lastSeenAt": "2026-12-27T21:30:34.130Z",
+   "firstSeenAt": "2026-12-30T02:06:50.678Z",
+   "lastSeenAt": "2026-12-30T02:06:50.678Z",
    "removedAt": null
   },
   {
@@ -336,8 +336,8 @@
     "openWorldHint": false,
     "title": "Search cruises"
    },
-   "firstSeenAt": "2026-12-27T21:30:34.130Z",
-   "lastSeenAt": "2026-12-27T21:30:34.130Z",
+   "firstSeenAt": "2026-12-30T02:06:50.678Z",
+   "lastSeenAt": "2026-12-30T02:06:50.678Z",
    "removedAt": null
   }
  ]
